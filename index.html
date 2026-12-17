@@ -23,7 +23,7 @@ label{font-size:12px;color:var(--muted);font-weight:650}
 input,select{width:100%;padding:11px;border:1px solid #cbd6e1;border-radius:9px;background:white;font:inherit;color:var(--ink)}
 .row{display:grid;grid-template-columns:1fr 1fr;gap:9px}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
 .tablewrap{overflow:auto;border:1px solid var(--line);border-radius:10px;background:white}
-table{width:100%;border-collapse:collapse;min-width:650px}th,td{text-align:left;padding:10px;border-bottom:1px solid var(--line);font-size:13px}th{background:#edf3f9;color:#304c68}
+table{width:100%;border-collapse:collapse;min-width:720px}th,td{text-align:left;padding:10px;border-bottom:1px solid var(--line);font-size:13px}th{background:#edf3f9;color:#304c68}
 .muted{color:var(--muted);font-size:12px}.pill{display:inline-block;padding:3px 7px;border-radius:20px;background:#e9f3ec;color:#17663a;font-size:11px}
 .warn{background:#fff5df;color:#805700}.danger{background:#fae8e8;color:#9e2525}
 .empty{text-align:center;padding:25px;color:var(--muted)}
@@ -64,7 +64,7 @@ footer{text-align:center;color:var(--muted);font-size:11px;padding:20px}
 <div class="field"><label>खोजें</label><input id="search" placeholder="पार्ट / बाइक मॉडल / ब्रांड / रंग"></div>
 <div class="field"><label>कैटेगरी</label><select id="filter"><option value="">सभी</option><option>Hero</option><option>Honda</option><option>Bajaj</option><option>TVS</option><option>Fiber</option><option>Other</option></select></div>
 </div>
-<div class="tablewrap"><table><thead><tr><th>पार्ट का नाम</th><th>बाइक मॉडल</th><th>रंग</th><th>किस्म</th><th>स्टॉक</th><th>खरीद ₹</th><th>बिक्री ₹</th><th>स्टेटस</th><th>एक्शन</th></tr></thead><tbody id="stockRows"></tbody></table></div>
+<div class="tablewrap"><table><thead><tr><th>फोटो</th><th>पार्ट का नाम</th><th>बाइक मॉडल</th><th>रंग</th><th>किस्म</th><th>स्टॉक</th><th>खरीद ₹</th><th>बिक्री ₹</th><th>स्टेटस</th><th>एक्शन</th></tr></thead><tbody id="stockRows"></tbody></table></div>
 <p class="muted">बिक्री एंट्री करने पर स्टॉक अपने आप कम होगा। कम स्टॉक की सीमा हर पार्ट में सेट करें।</p>
 </section>
 <section id="add" class="section panel">
@@ -74,6 +74,7 @@ footer{text-align:center;color:var(--muted);font-size:11px;padding:20px}
 <div class="field"><label>पार्ट का नाम *</label><input id="pName" placeholder="जैसे: Side Panel, Visor, Headlight"></div>
 <div class="row"><div class="field"><label>बाइक ब्रांड</label><select id="pBrand"><option>Hero</option><option>Honda</option><option>Bajaj</option><option>TVS</option><option>Fiber</option><option>Other</option></select></div><div class="field"><label>मॉडल</label><input id="pModel" placeholder="जैसे Splendor / HF Deluxe"></div></div>
 <div class="field"><label>रंग / Colour</label><input id="pColor" placeholder="जैसे Black, Red, Blue, Silver"></div>
+<div class="field"><label>पार्ट की फोटो (Camera / Gallery)</label><input id="pPhoto" type="file" accept="image/*" capture="environment"><img id="pPhotoPreview" alt="पार्ट फोटो प्रीव्यू" style="display:none;width:120px;height:100px;object-fit:contain;border:1px solid #dce4ed;border-radius:9px;padding:4px"><small class="muted">JPG, PNG या WebP फोटो चुनें। फोटो Firebase में सेव होगी।</small></div>
 </div><div>
 <div class="row"><div class="field"><label>फाइबर की किस्म</label><select id="pQuality"><option>Desi</option><option>Original</option></select></div><div class="field"><label>शुरुआती स्टॉक (पीस)</label><input id="pQty" type="number" min="0" value="0"></div><div class="field"><label>कम स्टॉक अलर्ट</label><input id="pMin" type="number" min="0" value="2"></div></div>
 <div class="row"><div class="field"><label>खरीद रेट ₹</label><input id="pBuy" type="number" min="0" step=".01"></div><div class="field"><label>बिक्री रेट ₹</label><input id="pSell" type="number" min="0" step=".01"></div></div>
@@ -129,7 +130,7 @@ function render(){
  $('sValue').textContent=money(ps.reduce((a,p)=>a+Number(p.qty)*Number(p.buy),0));
  $('sLow').textContent=ps.filter(p=>Number(p.qty)<=Number(p.min)).length;
  const q=$('search').value.toLowerCase(),f=$('filter').value;
- $('stockRows').innerHTML=ps.filter(p=>(!f||p.brand===f)&&[p.name,p.brand,p.model,p.color].join(' ').toLowerCase().includes(q)).map(p=>`<tr><td><b>${esc(p.name)}</b></td><td>${esc(p.brand)} ${esc(p.model)}</td><td>${esc(p.color||'—')}</td><td><span class="pill">${esc(p.quality||"Desi")}</span></td><td><b>${p.qty}</b></td><td>${money(p.buy)}</td><td>${money(p.sell)}</td><td><span class="pill ${p.qty<=p.min?'danger':''}">${p.qty<=p.min?'कम स्टॉक':'उपलब्ध'}</span></td><td><button class="btn gray" onclick="editProduct('${p.id}')">बदलें</button> <button class="btn red" onclick="deleteProduct('${p.id}')">हटाएं</button></td></tr>`).join('')||'<tr><td colspan="9" class="empty">अभी कोई पार्ट नहीं है। “नया पार्ट” से जोड़ें।</td></tr>';
+ $('stockRows').innerHTML=ps.filter(p=>(!f||p.brand===f)&&[p.name,p.brand,p.model,p.color].join(' ').toLowerCase().includes(q)).map(p=>`<tr><td>${p.photoURL?`<img src="${esc(p.photoURL)}" alt="${esc(p.name)}" style="width:54px;height:48px;object-fit:contain;border-radius:6px">`:'—'}</td><td><b>${esc(p.name)}</b></td><td>${esc(p.brand)} ${esc(p.model)}</td><td>${esc(p.color||'—')}</td><td><span class="pill">${esc(p.quality||"Desi")}</span></td><td><b>${p.qty}</b></td><td>${money(p.buy)}</td><td>${money(p.sell)}</td><td><span class="pill ${p.qty<=p.min?'danger':''}">${p.qty<=p.min?'कम स्टॉक':'उपलब्ध'}</span></td><td><button class="btn gray" onclick="editProduct('${p.id}')">बदलें</button> <button class="btn red" onclick="deleteProduct('${p.id}')">हटाएं</button></td></tr>`).join('')||'<tr><td colspan="10" class="empty">अभी कोई पार्ट नहीं है। “नया पार्ट” से जोड़ें।</td></tr>';
  for(const id of ['buyProduct','saleProduct']){const old=$(id).value;$(id).innerHTML=ps.map(p=>`<option value="${p.id}">${esc(p.name)} · ${esc(p.brand)} ${esc(p.model)} (स्टॉक ${p.qty})</option>`).join('')||'<option value="">पहले पार्ट जोड़ें</option>';if(ps.some(p=>p.id===old))$(id).value=old;}
  
  const groups={}; ps.forEach(p=>{const key=[p.brand||'Other',p.model||'मॉडल नहीं दिया'].join(' · ');if(!groups[key])groups[key]={desi:0,original:0,parts:0};groups[key][(p.quality||'Desi')==='Original'?'original':'desi']+=Number(p.qty);groups[key].parts++;});
@@ -139,10 +140,11 @@ function render(){
 
  $('historyRows').innerHTML=db.moves.slice().reverse().slice(0,100).map(m=>`<tr><td>${esc(m.date)}</td><td><span class="pill ${m.type==='बिक्री'?'warn':''}">${m.type}</span></td><td>${esc(m.name)}</td><td>${m.qty}</td><td>${money(m.rate)}</td><td>${money(m.qty*m.rate)}</td><td>${esc(m.note)}</td></tr>`).join('')||'<tr><td colspan="7" class="empty">अभी कोई एंट्री नहीं।</td></tr>';
 }
-function clearForm(){editing=null;['pName','pModel','pColor','pBuy','pSell'].forEach(x=>$(x).value='');$('pQty').value=0;$('pMin').value=2;$('pBrand').value='Hero';$('pQuality').value='Desi';$('editHint').textContent='नया पार्ट जोड़ने के लिए विवरण भरें।';$('saveProduct').textContent='पार्ट सेव करें'}
-function editProduct(id){let p=db.products.find(x=>x.id===id);if(!p)return;editing=id;$('pName').value=p.name;$('pBrand').value=p.brand;$('pModel').value=p.model;$('pColor').value=p.color||'';$('pQuality').value=p.quality||'Desi';$('pQty').value=p.qty;$('pMin').value=p.min;$('pBuy').value=p.buy;$('pSell').value=p.sell;$('editHint').textContent='स्टॉक मात्रा बदलने के बजाय खरीद/बिक्री एंट्री का उपयोग करें।';$('saveProduct').textContent='बदलाव सेव करें';show('add')}
+function clearForm(){editing=null;['pName','pModel','pColor','pBuy','pSell'].forEach(x=>$(x).value='');$('pPhoto').value='';$('pPhotoPreview').style.display='none';$('pPhotoPreview').src='';$('pQty').value=0;$('pMin').value=2;$('pBrand').value='Hero';$('pQuality').value='Desi';$('editHint').textContent='नया पार्ट जोड़ने के लिए विवरण भरें।';$('saveProduct').textContent='पार्ट सेव करें'}
+function editProduct(id){let p=db.products.find(x=>x.id===id);if(!p)return;editing=id;$('pName').value=p.name;$('pBrand').value=p.brand;$('pModel').value=p.model;$('pColor').value=p.color||'';$('pQuality').value=p.quality||'Desi';$('pQty').value=p.qty;$('pMin').value=p.min;$('pBuy').value=p.buy;$('pSell').value=p.sell;$('pPhoto').value='';$('pPhotoPreview').style.display=p.photoURL?'block':'none';$('pPhotoPreview').src=p.photoURL||'';$('editHint').textContent='स्टॉक मात्रा बदलने के बजाय खरीद/बिक्री एंट्री का उपयोग करें।';$('saveProduct').textContent='बदलाव सेव करें';show('add')}
 function deleteProduct(id){if(!confirm('इस पार्ट को हटाना चाहते हैं? पुरानी एंट्री हिस्ट्री में रहेगी।'))return;db.products=db.products.filter(p=>p.id!==id);save()}
-$('saveProduct').onclick=()=>{let name=$('pName').value.trim();if(!name)return alert('पार्ट का नाम लिखें।');let p={id:editing||String(Date.now()),name,brand:$('pBrand').value,model:$('pModel').value.trim(),color:$('pColor').value.trim(),quality:$('pQuality').value,qty:Math.max(0,+$('pQty').value||0),min:Math.max(0,+$('pMin').value||0),buy:Math.max(0,+$('pBuy').value||0),sell:Math.max(0,+$('pSell').value||0)};if(editing){let old=db.products.find(x=>x.id===editing);p.qty=old.qty;db.products=db.products.map(x=>x.id===editing?p:x)}else db.products.push(p);clearForm();save();show('stock')};
+$('pPhoto').onchange=()=>{const f=$('pPhoto').files[0];if(!f)return;if(!f.type.startsWith('image/')){alert('कृपया फोटो फाइल चुनें।');$('pPhoto').value='';return}if(f.size>5*1024*1024){alert('फोटो 5 MB से छोटी रखें।');$('pPhoto').value='';return}$('pPhotoPreview').src=URL.createObjectURL(f);$('pPhotoPreview').style.display='block'};
+$('saveProduct').onclick=async()=>{let name=$('pName').value.trim();if(!name)return alert('पार्ट का नाम लिखें।');let old=editing?db.products.find(x=>x.id===editing):null;let photoURL=old?.photoURL||'';const photoFile=$('pPhoto').files[0];if(photoFile){if(!window.uploadPartPhoto)return alert('फोटो अपलोड सेवा तैयार नहीं है। Firebase Storage चालू करके पेज रीफ्रेश करें।');$('saveProduct').disabled=true;$('saveProduct').textContent='फोटो अपलोड हो रही है…';try{photoURL=await window.uploadPartPhoto(photoFile,editing||String(Date.now()))}catch(e){alert('फोटो अपलोड नहीं हुई: '+(e.message||e));$('saveProduct').disabled=false;$('saveProduct').textContent=editing?'बदलाव सेव करें':'पार्ट सेव करें';return}}let p={id:editing||String(Date.now()),name,brand:$('pBrand').value,model:$('pModel').value.trim(),color:$('pColor').value.trim(),quality:$('pQuality').value,qty:Math.max(0,+$('pQty').value||0),min:Math.max(0,+$('pMin').value||0),buy:Math.max(0,+$('pBuy').value||0),sell:Math.max(0,+$('pSell').value||0),photoURL};if(editing){p.qty=old.qty;db.products=db.products.map(x=>x.id===editing?p:x)}else db.products.push(p);$('saveProduct').disabled=false;clearForm();save();show('stock')};
 $('clearProduct').onclick=clearForm;
 $('recordPurchase').onclick=()=>{let p=db.products.find(x=>x.id===$('buyProduct').value),qty=+$('buyQty').value,rate=+$('buyRate').value;if(!p||qty<1||rate<0)return alert('पार्ट, पीस और सही रेट भरें।');p.qty+=qty;p.buy=rate;db.moves.push({date:new Date().toLocaleString('en-IN'),type:'खरीद',name:p.name,qty,rate,note:$('supplier').value});$('buyQty').value=1;$('supplier').value='';save();alert('खरीद एंट्री सेव हो गई।')};
 $('recordSale').onclick=()=>{let p=db.products.find(x=>x.id===$('saleProduct').value),qty=+$('saleQty').value,rate=+$('saleRate').value;if(!p||qty<1||rate<0)return alert('पार्ट, पीस और सही रेट भरें।');if(qty>p.qty)return alert('इतना स्टॉक उपलब्ध नहीं है। उपलब्ध स्टॉक: '+p.qty);p.qty-=qty;if(rate>0)p.sell=rate;db.moves.push({date:new Date().toLocaleString('en-IN'),type:'बिक्री',name:p.name,qty,rate,note:$('customer').value});$('saleQty').value=1;$('customer').value='';save();alert('बिक्री सेव हो गई और स्टॉक कम हो गया।')};
@@ -162,6 +164,7 @@ render();
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
 import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
 import { getFirestore, doc, getDoc, setDoc, onSnapshot, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+import { getStorage, ref as storageRef, uploadBytes, getDownloadURL } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-storage.js";
 
 const firebaseConfig = {
   apiKey: "AIzaSyA__YwXpJcS4NPgvOB6gbUmLAXm-1rYNfw",
@@ -179,7 +182,7 @@ const registerBtn = document.getElementById("cloudRegister");
 const logoutBtn = document.getElementById("cloudLogout");
 const emailEl = document.getElementById("cloudEmail");
 const passwordEl = document.getElementById("cloudPassword");
-let auth, dbCloud, stopSnapshot = null, applyingRemote = false, writeTimer = null, currentUser = null;
+let auth, dbCloud, storage, stopSnapshot = null, applyingRemote = false, writeTimer = null, currentUser = null;
 
 function status(message) { statusEl.textContent = message; }
 function showError(error) {
@@ -197,6 +200,8 @@ try {
   const app = initializeApp(firebaseConfig);
   auth = getAuth(app);
   dbCloud = getFirestore(app);
+  storage = getStorage(app);
+  window.uploadPartPhoto = async (file, partId) => { if (!currentUser) throw new Error("पहले Admin ईमेल से लॉगिन करें।"); const safeName = String(file.name||"photo").replace(/[^a-zA-Z0-9._-]/g,"_"); const path = `shops/verma-ji-auto-spares/parts/${partId}/${Date.now()}_${safeName}`; const target = storageRef(storage, path); await uploadBytes(target, file, { contentType: file.type }); return await getDownloadURL(target); };
   status("Firebase तैयार है। अपने ईमेल से लॉगिन करें या नया अकाउंट बनाएं।");
 } catch (e) {
   status("Firebase शुरू नहीं हो पाया: " + e.message);
