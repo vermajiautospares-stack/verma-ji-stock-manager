@@ -48,6 +48,21 @@ footer{text-align:center;color:var(--muted);font-size:11px;padding:20px}
   <p class="muted">एक ही ईमेल और पासवर्ड से अपने सभी मोबाइल में लॉगिन करें।</p>
  </div>
 </section>
+<section class="wrap" style="padding-top:0">
+ <div class="panel" id="customerPanel">
+  <h2>Customer Login · ग्राहक लॉगिन</h2>
+  <p class="muted" id="customerStatus">मोबाइल नंबर से लॉगिन करें।</p>
+  <div class="field"><label>मोबाइल नंबर (+91 सहित)</label><input id="customerPhone" type="tel" inputmode="tel" placeholder="+919876543210" autocomplete="tel"></div>
+  <div id="recaptcha-container"></div>
+  <div class="actions"><button class="btn primary" id="sendCustomerOtp">OTP भेजें</button></div>
+  <div id="customerOtpArea" style="display:none;margin-top:12px">
+   <div class="field"><label>6 अंकों का OTP</label><input id="customerOtp" type="text" inputmode="numeric" maxlength="6" placeholder="OTP दर्ज करें" autocomplete="one-time-code"></div>
+   <button class="btn green" id="verifyCustomerOtp">OTP Verify करें</button>
+  </div>
+  <button class="btn gray" id="customerLogout" style="display:none;margin-top:10px">Customer Logout</button>
+  <p class="muted">टेस्ट नंबर पर Firebase में सेव किया गया टेस्ट OTP ही डालें।</p>
+ </div>
+</section>
 <main class="wrap">
 <div class="stats">
  <div class="stat"><small>कुल अलग-अलग पार्ट्स</small><strong id="sProducts">0</strong></div>
@@ -162,7 +177,7 @@ render();
 </script>
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
-import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, onAuthStateChanged, signOut, RecaptchaVerifier, signInWithPhoneNumber } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
 import { getFirestore, doc, getDoc, setDoc, onSnapshot, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 import { getStorage, ref as storageRef, uploadBytes, getDownloadURL } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-storage.js";
 
@@ -183,6 +198,15 @@ const logoutBtn = document.getElementById("cloudLogout");
 const emailEl = document.getElementById("cloudEmail");
 const passwordEl = document.getElementById("cloudPassword");
 let auth, dbCloud, storage, stopSnapshot = null, applyingRemote = false, writeTimer = null, currentUser = null;
+let customerRecaptcha = null, customerConfirmation = null;
+const customerStatusEl = document.getElementById("customerStatus");
+const customerPhoneEl = document.getElementById("customerPhone");
+const customerOtpEl = document.getElementById("customerOtp");
+const customerOtpArea = document.getElementById("customerOtpArea");
+const sendCustomerOtpBtn = document.getElementById("sendCustomerOtp");
+const verifyCustomerOtpBtn = document.getElementById("verifyCustomerOtp");
+const customerLogoutBtn = document.getElementById("customerLogout");
+function customerStatus(message) { customerStatusEl.textContent = message; }
 
 function status(message) { statusEl.textContent = message; }
 function showError(error) {
@@ -220,9 +244,61 @@ registerBtn.onclick = async () => {
 };
 logoutBtn.onclick = async () => { try { await signOut(auth); } catch (e) { showError(e); } };
 
+sendCustomerOtpBtn.onclick = async () => {
+  const phone = customerPhoneEl.value.trim().replace(/[\s()-]/g, "");
+  if (!/^\+91[6-9]\d{9}$/.test(phone)) {
+    customerStatus("कृपया +91 के साथ सही 10 अंकों का भारतीय मोबाइल नंबर लिखें।");
+    return;
+  }
+  try {
+    sendCustomerOtpBtn.disabled = true;
+    customerStatus("reCAPTCHA और OTP की तैयारी हो रही है…");
+    if (!customerRecaptcha) {
+      customerRecaptcha = new RecaptchaVerifier(auth, "recaptcha-container", { size: "normal" });
+      await customerRecaptcha.render();
+    }
+    customerConfirmation = await signInWithPhoneNumber(auth, phone, customerRecaptcha);
+    customerOtpArea.style.display = "block";
+    customerStatus("OTP भेजने की प्रक्रिया पूरी हुई। SMS न आए तो Firebase टेस्ट नंबर के लिए सेव किया गया कोड डालें।");
+  } catch (e) {
+    customerStatus("OTP Error: " + (e.message || e.code || "कृपया फिर कोशिश करें।"));
+    if (customerRecaptcha) { try { customerRecaptcha.clear(); } catch (_) {} customerRecaptcha = null; }
+  } finally { sendCustomerOtpBtn.disabled = false; }
+};
+verifyCustomerOtpBtn.onclick = async () => {
+  const code = customerOtpEl.value.trim();
+  if (!customerConfirmation || !/^\d{6}$/.test(code)) {
+    customerStatus("6 अंकों का OTP दर्ज करें और पहले OTP भेजें।");
+    return;
+  }
+  try {
+    verifyCustomerOtpBtn.disabled = true;
+    const result = await customerConfirmation.confirm(code);
+    customerStatus("Customer Login सफल: " + (result.user.phoneNumber || "मोबाइल नंबर सत्यापित"));
+    customerLogoutBtn.style.display = "inline-block";
+    customerOtpArea.style.display = "none";
+    sendCustomerOtpBtn.style.display = "none";
+  } catch (e) {
+    customerStatus("OTP सही नहीं है या समय समाप्त हो गया: " + (e.message || e.code));
+  } finally { verifyCustomerOtpBtn.disabled = false; }
+};
+customerLogoutBtn.onclick = async () => {
+  try { await signOut(auth); customerStatus("Customer Logout हो गया।"); customerLogoutBtn.style.display = "none"; sendCustomerOtpBtn.style.display = "inline-block"; customerOtpArea.style.display = "none"; customerConfirmation = null; }
+  catch (e) { customerStatus("Logout Error: " + (e.message || e.code)); }
+};
+
 onAuthStateChanged(auth, async user => {
   currentUser = user;
   if (stopSnapshot) { stopSnapshot(); stopSnapshot = null; }
+  if (user && !user.email) {
+    loginBtn.style.display = "";
+    registerBtn.style.display = "";
+    logoutBtn.style.display = "none";
+    customerStatus("Customer Login सक्रिय: " + (user.phoneNumber || "मोबाइल नंबर सत्यापित") + " · Admin स्टॉक डेटा नहीं खोला जाएगा।");
+    customerLogoutBtn.style.display = "inline-block";
+    sendCustomerOtpBtn.style.display = "none";
+    return;
+  }
   if (!user) {
     loginBtn.style.display = "";
     registerBtn.style.display = "";
