@@ -29,10 +29,22 @@ table{width:100%;border-collapse:collapse;min-width:720px}th,td{text-align:left;
 .empty{text-align:center;padding:25px;color:var(--muted)}
 footer{text-align:center;color:var(--muted);font-size:11px;padding:20px}
 @media(min-width:720px){.stats{grid-template-columns:repeat(4,1fr)}.grid{grid-template-columns:1fr 1fr}.wrap{padding:20px}}
+
+/* Role separation: phone customers never see the private shop manager. */
+#customerStore{display:none}
+body.customer-mode #authWrap{display:none}
+body.customer-mode main.wrap{display:none}
+body.customer-mode #customerStore{display:block}
+body.customer-mode #customerPanel .field,
+body.customer-mode #customerPanel #recaptcha-container,
+body.customer-mode #customerPanel .actions,
+body.customer-mode #customerPanel #customerOtpArea,
+body.customer-mode #customerPanel>p:last-child{display:none!important}
+body.admin-mode #customerPanel{display:none}
 </style></head>
 <body>
 <header><h1>VERMA JI AUTO SPARES AND FIBER</h1><p>Stock Manager · दुकान का स्टॉक, खरीद और बिक्री</p></header>
-<section class="wrap" style="padding-bottom:0">
+<section class="wrap" id="authWrap" style="padding-bottom:0">
  <div class="panel" id="cloudPanel">
   <h2>Firebase Cloud Sync</h2>
   <p class="muted" id="cloudStatus">Firebase से कनेक्शन शुरू हो रहा है…</p>
@@ -61,6 +73,16 @@ footer{text-align:center;color:var(--muted);font-size:11px;padding:20px}
   </div>
   <button class="btn gray" id="customerLogout" style="display:none;margin-top:10px">Customer Logout</button>
   <p class="muted">टेस्ट नंबर पर Firebase में सेव किया गया टेस्ट OTP ही डालें।</p>
+ </div>
+</section>
+<section class="wrap" id="customerStore">
+ <div class="panel">
+  <h2>Verma Ji Auto Spares · ग्राहक स्टोर</h2>
+  <p class="muted" id="storeWelcome">आप लॉगिन हैं।</p>
+  <h2 style="margin-top:18px">पार्ट्स कैटलॉग</h2>
+  <p>ग्राहकों के लिए पार्ट्स की सूची, फोटो, कीमत और बाइक मॉडल के अनुसार खोज जल्द उपलब्ध होगी।</p>
+  <p class="muted">दुकान का निजी स्टॉक, खरीद रेट, बिक्री एंट्री और रिपोर्ट ग्राहक खाते में उपलब्ध नहीं हैं।</p>
+  <p>ऑर्डर और उपलब्धता के लिए दुकान से संपर्क करें।</p>
  </div>
 </section>
 <main class="wrap">
@@ -291,21 +313,30 @@ onAuthStateChanged(auth, async user => {
   currentUser = user;
   if (stopSnapshot) { stopSnapshot(); stopSnapshot = null; }
   if (user && !user.email) {
+    document.body.classList.add("customer-mode");
+    document.body.classList.remove("admin-mode");
     loginBtn.style.display = "";
     registerBtn.style.display = "";
     logoutBtn.style.display = "none";
-    customerStatus("Customer Login सक्रिय: " + (user.phoneNumber || "मोबाइल नंबर सत्यापित") + " · Admin स्टॉक डेटा नहीं खोला जाएगा।");
+    customerStatus("Customer Login सक्रिय: " + (user.phoneNumber || "मोबाइल नंबर सत्यापित") + " · ग्राहक स्टोर खुला है।");
+    const welcome = document.getElementById("storeWelcome");
+    if (welcome) welcome.textContent = "स्वागत है: " + (user.phoneNumber || "ग्राहक");
     customerLogoutBtn.style.display = "inline-block";
     sendCustomerOtpBtn.style.display = "none";
     return;
   }
   if (!user) {
+    document.body.classList.remove("customer-mode", "admin-mode");
     loginBtn.style.display = "";
     registerBtn.style.display = "";
     logoutBtn.style.display = "none";
+    customerLogoutBtn.style.display = "none";
+    sendCustomerOtpBtn.style.display = "inline-block";
     status("लॉगिन नहीं है। डेटा इस मोबाइल में लोकल सेव रहेगा; Cloud Sync के लिए लॉगिन करें।");
     return;
   }
+  document.body.classList.remove("customer-mode");
+  document.body.classList.add("admin-mode");
   loginBtn.style.display = "none";
   registerBtn.style.display = "none";
   logoutBtn.style.display = "";
