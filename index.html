@@ -28,6 +28,13 @@ table{width:100%;border-collapse:collapse;min-width:720px}th,td{text-align:left;
 .warn{background:#fff5df;color:#805700}.danger{background:#fae8e8;color:#9e2525}
 .empty{text-align:center;padding:25px;color:var(--muted)}
 footer{text-align:center;color:var(--muted);font-size:11px;padding:20px}
+.catalog-tools{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:12px 0}
+.catalog-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:12px;margin-top:14px}
+.product-card{border:1px solid var(--line);border-radius:12px;background:#fff;overflow:hidden;min-width:0}
+.product-photo{height:125px;background:#f5f7fa;display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:12px}
+.product-photo img{width:100%;height:100%;object-fit:contain}
+.product-info{padding:10px}.product-info h3{font-size:15px;margin:0 0 5px}.product-price{font-size:18px;font-weight:800;color:var(--navy);margin:7px 0}.product-meta{font-size:12px;color:var(--muted);line-height:1.5}
+@media(max-width:420px){.catalog-tools{grid-template-columns:1fr}}
 @media(min-width:720px){.stats{grid-template-columns:repeat(4,1fr)}.grid{grid-template-columns:1fr 1fr}.wrap{padding:20px}}
 
 /* Role separation: phone customers never see the private shop manager. */
@@ -80,9 +87,14 @@ body.admin-mode #customerPanel{display:none}
   <h2>Verma Ji Auto Spares · ग्राहक स्टोर</h2>
   <p class="muted" id="storeWelcome">आप लॉगिन हैं।</p>
   <h2 style="margin-top:18px">पार्ट्स कैटलॉग</h2>
-  <p>ग्राहकों के लिए पार्ट्स की सूची, फोटो, कीमत और बाइक मॉडल के अनुसार खोज जल्द उपलब्ध होगी।</p>
-  <p class="muted">दुकान का निजी स्टॉक, खरीद रेट, बिक्री एंट्री और रिपोर्ट ग्राहक खाते में उपलब्ध नहीं हैं।</p>
-  <p>ऑर्डर और उपलब्धता के लिए दुकान से संपर्क करें।</p>
+  <p class="muted">यहाँ केवल बिक्री कीमत दिखाई जाएगी। खरीद रेट और दुकान का निजी हिसाब गोपनीय रहेगा।</p>
+  <div class="catalog-tools">
+   <div class="field"><label>पार्ट / बाइक मॉडल खोजें</label><input id="catalogSearch" placeholder="जैसे Visor, Splendor, Activa"></div>
+   <div class="field"><label>बाइक कंपनी</label><select id="catalogBrand"><option value="">सभी कंपनियाँ</option><option>Hero</option><option>Honda</option><option>Bajaj</option><option>TVS</option><option>Yamaha</option><option>Suzuki</option><option>Fiber</option><option>Other</option></select></div>
+  </div>
+  <div id="catalogCount" class="muted">कैटलॉग लोड हो रहा है…</div>
+  <div id="catalogProducts" class="catalog-grid"></div>
+  <p class="muted" style="margin-top:16px">दुकान का खरीद रेट, लाभ, खरीद-बिक्री एंट्री और रिपोर्ट ग्राहक खाते में उपलब्ध नहीं हैं। उपलब्धता की पुष्टि दुकान से करें।</p></p>
  </div>
 </section>
 <main class="wrap">
@@ -161,6 +173,15 @@ const save=()=>{localStorage.setItem(KEY,JSON.stringify(db));render();window.dis
 window.getStockDB=()=>db;
 window.setStockDB=(next)=>{db=next;localStorage.setItem(KEY,JSON.stringify(db));render()};
 function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+let publicCatalogProducts=[];
+function renderCustomerCatalog(){
+ const host=$('catalogProducts'); if(!host)return;
+ const q=($('catalogSearch')?.value||'').trim().toLowerCase(), brand=$('catalogBrand')?.value||'';
+ const items=publicCatalogProducts.filter(p=>(!brand||p.brand===brand)&&[p.name,p.brand,p.model,p.color,p.quality].join(' ').toLowerCase().includes(q));
+ $('catalogCount').textContent=`${items.length} पार्ट मिले`;
+ host.innerHTML=items.map(p=>`<article class="product-card"><div class="product-photo">${p.photoURL?`<img src="${esc(p.photoURL)}" alt="${esc(p.name)}" loading="lazy">`:'फोटो उपलब्ध नहीं'}</div><div class="product-info"><h3>${esc(p.name)}</h3><div class="product-meta">${esc(p.brand||'')} ${esc(p.model||'')}<br>${p.color?'रंग: '+esc(p.color)+' · ':''}${esc(p.quality||'')}</div><div class="product-price">${money(p.sell)}</div><span class="pill ${Number(p.qty)>0?'':'danger'}">${Number(p.qty)>0?'उपलब्ध':'फिलहाल उपलब्ध नहीं'}</span></div></article>`).join('')||'<div class="empty" style="grid-column:1/-1">अभी कैटलॉग में पार्ट उपलब्ध नहीं हैं। दुकान जल्द ही सूची अपडेट करेगी।</div>';
+}
+$('catalogSearch')?.addEventListener('input',renderCustomerCatalog); $('catalogBrand')?.addEventListener('change',renderCustomerCatalog);
 function render(){
  const ps=db.products; $('sProducts').textContent=ps.length;
  $('sQty').textContent=ps.reduce((a,p)=>a+Number(p.qty),0);
@@ -175,6 +196,7 @@ function render(){
  if($('vehicleRows')) $('vehicleRows').innerHTML=Object.entries(groups).filter(([k])=>k.toLowerCase().includes(vq)).map(([k,g])=>`<tr><td><b>${esc(k)}</b></td><td>${g.desi}</td><td>${g.original}</td><td><b>${g.desi+g.original}</b></td><td>${g.parts}</td></tr>`).join('')||'<tr><td colspan="5" class="empty">इस खोज में कोई स्टॉक नहीं मिला।</td></tr>';
  if($('vehicleDetail')){const old=$('vehicleDetail').value;const keys=Object.keys(groups);$('vehicleDetail').innerHTML=keys.map(k=>`<option value="${esc(k)}">${esc(k)}</option>`).join('')||'<option value="">पहले पार्ट जोड़ें</option>';if(keys.includes(old))$('vehicleDetail').value=old;const selected=$('vehicleDetail').value;const subset=ps.filter(p=>[p.brand||'Other',p.model||'मॉडल नहीं दिया'].join(' · ')===selected);const names=[...new Set(subset.map(p=>p.name))];$('vehicleDetailRows').innerHTML=names.map(n=>{const a=subset.filter(p=>p.name===n);const d=a.filter(p=>(p.quality||'Desi')!=='Original').reduce((s,p)=>s+Number(p.qty),0);const o=a.filter(p=>p.quality==='Original').reduce((s,p)=>s+Number(p.qty),0);return `<tr><td>${esc(n)}</td><td>${d}</td><td>${o}</td><td><b>${d+o}</b></td></tr>`}).join('')||'<tr><td colspan="4" class="empty">इस गाड़ी का स्टॉक नहीं है।</td></tr>';}
 
+ renderCustomerCatalog();
  $('historyRows').innerHTML=db.moves.slice().reverse().slice(0,100).map(m=>`<tr><td>${esc(m.date)}</td><td><span class="pill ${m.type==='बिक्री'?'warn':''}">${m.type}</span></td><td>${esc(m.name)}</td><td>${m.qty}</td><td>${money(m.rate)}</td><td>${money(m.qty*m.rate)}</td><td>${esc(m.note)}</td></tr>`).join('')||'<tr><td colspan="7" class="empty">अभी कोई एंट्री नहीं।</td></tr>';
 }
 function clearForm(){editing=null;['pName','pModel','pColor','pBuy','pSell'].forEach(x=>$(x).value='');$('pPhoto').value='';$('pPhotoPreview').style.display='none';$('pPhotoPreview').src='';$('pQty').value=0;$('pMin').value=2;$('pBrand').value='Hero';$('pQuality').value='Desi';$('editHint').textContent='नया पार्ट जोड़ने के लिए विवरण भरें।';$('saveProduct').textContent='पार्ट सेव करें'}
@@ -312,6 +334,7 @@ customerLogoutBtn.onclick = async () => {
 onAuthStateChanged(auth, async user => {
   currentUser = user;
   if (stopSnapshot) { stopSnapshot(); stopSnapshot = null; }
+  if (stopPublicCatalog) { stopPublicCatalog(); stopPublicCatalog = null; }
   if (user && !user.email) {
     document.body.classList.add("customer-mode");
     document.body.classList.remove("admin-mode");
@@ -323,6 +346,13 @@ onAuthStateChanged(auth, async user => {
     if (welcome) welcome.textContent = "स्वागत है: " + (user.phoneNumber || "ग्राहक");
     customerLogoutBtn.style.display = "inline-block";
     sendCustomerOtpBtn.style.display = "none";
+    const publicRef = doc(dbCloud, "publicCatalog", "verma-ji-auto-spares");
+    stopPublicCatalog = onSnapshot(publicRef, snap => {
+      const data = snap.exists() ? snap.data() : {};
+      publicCatalogProducts = Array.isArray(data.products) ? data.products : [];
+      renderCustomerCatalog();
+    }, e => { $('catalogCount').textContent = "कैटलॉग लोड नहीं हुआ: " + (e.message || e.code); });
+    renderCustomerCatalog();
     return;
   }
   if (!user) {
@@ -355,6 +385,13 @@ onAuthStateChanged(auth, async user => {
       applyingRemote = true;
       window.setStockDB({ products: cloudData.products, moves: cloudData.moves });
       applyingRemote = false;
+      const publicProducts = (cloudData.products || []).map(p => ({
+        id: String(p.id || ''), name: String(p.name || ''), brand: String(p.brand || ''),
+        model: String(p.model || ''), color: String(p.color || ''), quality: String(p.quality || ''),
+        qty: Math.max(0, Number(p.qty || 0)), sell: Math.max(0, Number(p.sell || 0)), photoURL: String(p.photoURL || '')
+      }));
+      setDoc(doc(dbCloud, "publicCatalog", "verma-ji-auto-spares"), { products: publicProducts, updatedAt: serverTimestamp() })
+        .catch(e => showError(e));
       status("✓ Firebase Cloud Sync चालू · " + user.email + " · डेटा सभी लॉगिन मोबाइल पर अपडेट होगा।");
     }, e => { applyingRemote = false; showError(e); });
   } catch (e) {
@@ -374,7 +411,15 @@ window.addEventListener("stock-data-changed", () => {
         updatedAt: serverTimestamp(),
         updatedBy: currentUser.uid
       });
-      status("✓ बदलाव Firebase Cloud में सेव हो गए।");
+      const publicProducts = (local.products || []).map(p => ({
+        id: String(p.id || ''), name: String(p.name || ''), brand: String(p.brand || ''),
+        model: String(p.model || ''), color: String(p.color || ''), quality: String(p.quality || ''),
+        qty: Math.max(0, Number(p.qty || 0)), sell: Math.max(0, Number(p.sell || 0)), photoURL: String(p.photoURL || '')
+      }));
+      await setDoc(doc(dbCloud, "publicCatalog", "verma-ji-auto-spares"), {
+        products: publicProducts, updatedAt: serverTimestamp()
+      });
+      status("✓ स्टॉक और ग्राहक कैटलॉग Cloud में सेव हो गए।");
     } catch (e) { showError(e); }
   }, 700);
 });
