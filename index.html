@@ -1,428 +1,62 @@
 <!doctype html>
 <html lang="hi">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#123b63"><title>Verma Ji Stock Manager</title>
-<link rel="manifest" href="manifest.json">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#123b63"><title>Verma Ji Auto Spares and Fiber</title>
 <style>
-:root{--navy:#123b63;--blue:#1e5d91;--bg:#f3f6fa;--ink:#172536;--muted:#637386;--line:#dce4ed;--green:#16834a;--red:#c33d3d}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px system-ui,-apple-system,"Noto Sans Devanagari",sans-serif}
-header{background:linear-gradient(120deg,#102e4d,#1e6399);color:white;padding:18px 16px 16px}
-header h1{font-size:20px;margin:0 0 4px}header p{margin:0;color:#d7e8f8;font-size:12px}
-.wrap{max-width:1050px;margin:auto;padding:14px}
-.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:9px;margin-bottom:14px}
-.stat,.panel{background:white;border:1px solid var(--line);border-radius:13px;padding:13px;box-shadow:0 2px 8px #173b5b0a}
-.stat small{display:block;color:var(--muted);font-size:12px}.stat strong{font-size:20px;display:block;margin-top:5px}
-nav{display:flex;gap:7px;overflow:auto;padding:3px 0 12px}
-nav button,.btn{border:0;border-radius:9px;padding:10px 13px;background:#e3edf7;color:var(--navy);font-weight:650;white-space:nowrap}
-nav button.active,.btn.primary{background:var(--navy);color:white}
-.btn.green{background:var(--green);color:white}.btn.red{background:#fae8e8;color:#9e2525}.btn.gray{background:#edf1f5}
-h2{font-size:17px;margin:0 0 12px}.section{display:none}.section.active{display:block}
-.grid{display:grid;grid-template-columns:1fr;gap:12px}.field{display:flex;flex-direction:column;gap:5px;margin-bottom:10px}
-label{font-size:12px;color:var(--muted);font-weight:650}
-input,select{width:100%;padding:11px;border:1px solid #cbd6e1;border-radius:9px;background:white;font:inherit;color:var(--ink)}
-.row{display:grid;grid-template-columns:1fr 1fr;gap:9px}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
-.tablewrap{overflow:auto;border:1px solid var(--line);border-radius:10px;background:white}
-table{width:100%;border-collapse:collapse;min-width:720px}th,td{text-align:left;padding:10px;border-bottom:1px solid var(--line);font-size:13px}th{background:#edf3f9;color:#304c68}
-.muted{color:var(--muted);font-size:12px}.pill{display:inline-block;padding:3px 7px;border-radius:20px;background:#e9f3ec;color:#17663a;font-size:11px}
-.warn{background:#fff5df;color:#805700}.danger{background:#fae8e8;color:#9e2525}
-.empty{text-align:center;padding:25px;color:var(--muted)}
-footer{text-align:center;color:var(--muted);font-size:11px;padding:20px}
-.catalog-tools{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:12px 0}
-.catalog-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:12px;margin-top:14px}
-.product-card{border:1px solid var(--line);border-radius:12px;background:#fff;overflow:hidden;min-width:0}
-.product-photo{height:125px;background:#f5f7fa;display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:12px}
-.product-photo img{width:100%;height:100%;object-fit:contain}
-.product-info{padding:10px}.product-info h3{font-size:15px;margin:0 0 5px}.product-price{font-size:18px;font-weight:800;color:var(--navy);margin:7px 0}.product-meta{font-size:12px;color:var(--muted);line-height:1.5}
-@media(max-width:420px){.catalog-tools{grid-template-columns:1fr}}
-@media(min-width:720px){.stats{grid-template-columns:repeat(4,1fr)}.grid{grid-template-columns:1fr 1fr}.wrap{padding:20px}}
-
-/* Role separation: phone customers never see the private shop manager. */
-#customerStore{display:none}
-body.customer-mode #authWrap{display:none}
-body.customer-mode main.wrap{display:none}
-body.customer-mode #customerStore{display:block}
-body.customer-mode #customerPanel .field,
-body.customer-mode #customerPanel #recaptcha-container,
-body.customer-mode #customerPanel .actions,
-body.customer-mode #customerPanel #customerOtpArea,
-body.customer-mode #customerPanel>p:last-child{display:none!important}
-body.admin-mode #customerPanel{display:none}
-</style></head>
-<body>
+:root{--navy:#123b63;--blue:#1e5d91;--bg:#f3f6fa;--ink:#172536;--muted:#637386;--line:#dce4ed;--green:#16834a;--red:#b83232}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;font-family:system-ui,-apple-system,"Noto Sans Devanagari",sans-serif;background:var(--bg);color:var(--ink)}
+button,input,select{font:inherit}button{cursor:pointer;touch-action:manipulation; -webkit-tap-highlight-color:transparent;pointer-events:auto;position:relative;z-index:2}
+header{background:linear-gradient(120deg,#102e4d,#1e6399);color:#fff;padding:20px 16px}header h1{font-size:21px;margin:0 0 5px}header p{margin:0;color:#d7e8f8}
+.wrap{max-width:1100px;margin:auto;padding:14px}.panel,.stat{background:#fff;border:1px solid var(--line);border-radius:15px;padding:16px;box-shadow:0 2px 8px #173b5b0a;margin-bottom:12px}h2{font-size:19px;margin:0 0 12px}.muted{color:var(--muted);font-size:13px;line-height:1.5}.field{display:flex;flex-direction:column;gap:6px;margin:0 0 12px;min-width:0}label{font-size:13px;color:var(--muted);font-weight:650}input,select{width:100%;min-width:0;padding:12px;border:1px solid #cbd6e1;border-radius:10px;background:#fff;color:var(--ink);font-size:16px;min-height:48px}.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:8px}.btn{border:0;border-radius:10px;padding:12px 16px;background:#e3edf7;color:var(--navy);font-weight:700;min-height:48px}.btn.primary{background:var(--navy);color:#fff}.btn.green{background:var(--green);color:#fff}.btn.red{background:#fae8e8;color:#9e2525}.btn.gray{background:#edf1f5}.btn:disabled{opacity:.55;cursor:wait}
+#cloudPanel,#customerPanel{position:relative;z-index:3;isolation:isolate}.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}.stat small{display:block;color:var(--muted)}.stat strong{display:block;font-size:23px;margin-top:5px}nav{display:flex;gap:7px;overflow:auto;padding:4px 0 12px}nav button{white-space:nowrap;border:0;border-radius:9px;padding:11px 14px;background:#e3edf7;color:var(--navy);font-weight:700}nav button.active{background:var(--navy);color:#fff}.section{display:none}.section.active{display:block}.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.tablewrap{overflow:auto;border:1px solid var(--line);border-radius:10px;background:#fff}table{width:100%;border-collapse:collapse;min-width:720px}th,td{text-align:left;padding:10px;border-bottom:1px solid var(--line);font-size:13px}th{background:#edf3f9;color:#304c68}.pill{display:inline-block;padding:4px 8px;border-radius:20px;background:#e9f3ec;color:#17663a;font-size:11px}.danger{background:#fae8e8;color:#9e2525}.warn{background:#fff5df;color:#805700}.empty{text-align:center;padding:24px;color:var(--muted)}footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}.catalog-tools{display:grid;grid-template-columns:1fr 1fr;gap:10px}.catalog-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}.product-card{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff}.product-photo{height:130px;background:#f5f7fa;display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:12px}.product-photo img{width:100%;height:100%;object-fit:contain}.product-info{padding:10px}.product-info h3{margin:0 0 5px;font-size:15px}.product-price{font-size:19px;font-weight:800;color:var(--navy);margin:8px 0}.product-meta{font-size:12px;color:var(--muted);line-height:1.5}
+#customerStore{display:none}body.customer-mode #authWrap,body.customer-mode #adminArea{display:none!important}body.customer-mode #customerLoginWrap{display:none!important}body.customer-mode #customerStore{display:block}body.admin-mode #customerLoginWrap,body.admin-mode #customerStore{display:none!important}
+@media(max-width:520px){.row,.grid,.catalog-tools{grid-template-columns:1fr}.wrap{padding:10px}.panel{padding:14px}header h1{font-size:19px}}
+</style>
+</head><body>
 <header><h1>VERMA JI AUTO SPARES AND FIBER</h1><p>Stock Manager · दुकान का स्टॉक, खरीद और बिक्री</p></header>
-<section class="wrap" id="authWrap" style="padding-bottom:0">
- <div class="panel" id="cloudPanel">
-  <h2>Firebase Cloud Sync</h2>
-  <p class="muted" id="cloudStatus">Firebase से कनेक्शन शुरू हो रहा है…</p>
-  <div class="row">
-   <div class="field"><label>ईमेल</label><input id="cloudEmail" type="email" autocomplete="username" placeholder="अपना ईमेल"></div>
-   <div class="field"><label>पासवर्ड</label><input id="cloudPassword" type="password" autocomplete="current-password" placeholder="पासवर्ड"></div>
-  </div>
-  <div class="actions">
-   <button class="btn primary" id="cloudLogin">लॉगिन</button>
-   <button class="btn" id="cloudRegister">नया अकाउंट बनाएं</button>
-   <button class="btn gray" id="cloudLogout" style="display:none">लॉगआउट</button>
-  </div>
-  <p class="muted">एक ही ईमेल और पासवर्ड से अपने सभी मोबाइल में लॉगिन करें।</p>
- </div>
-</section>
-<section class="wrap" style="padding-top:0">
- <div class="panel" id="customerPanel">
-  <h2>Customer Login · ग्राहक लॉगिन</h2>
-  <p class="muted" id="customerStatus">मोबाइल नंबर से लॉगिन करें।</p>
-  <div class="field"><label>मोबाइल नंबर (+91 सहित)</label><input id="customerPhone" type="tel" inputmode="tel" placeholder="+919876543210" autocomplete="tel"></div>
-  <div id="recaptcha-container"></div>
-  <div class="actions"><button class="btn primary" id="sendCustomerOtp">OTP भेजें</button></div>
-  <div id="customerOtpArea" style="display:none;margin-top:12px">
-   <div class="field"><label>6 अंकों का OTP</label><input id="customerOtp" type="text" inputmode="numeric" maxlength="6" placeholder="OTP दर्ज करें" autocomplete="one-time-code"></div>
-   <button class="btn green" id="verifyCustomerOtp">OTP Verify करें</button>
-  </div>
-  <button class="btn gray" id="customerLogout" style="display:none;margin-top:10px">Customer Logout</button>
-  <p class="muted">टेस्ट नंबर पर Firebase में सेव किया गया टेस्ट OTP ही डालें।</p>
- </div>
-</section>
-<section class="wrap" id="customerStore">
- <div class="panel">
-  <h2>Verma Ji Auto Spares · ग्राहक स्टोर</h2>
-  <p class="muted" id="storeWelcome">आप लॉगिन हैं।</p>
-  <h2 style="margin-top:18px">पार्ट्स कैटलॉग</h2>
-  <p class="muted">यहाँ केवल बिक्री कीमत दिखाई जाएगी। खरीद रेट और दुकान का निजी हिसाब गोपनीय रहेगा।</p>
-  <div class="catalog-tools">
-   <div class="field"><label>पार्ट / बाइक मॉडल खोजें</label><input id="catalogSearch" placeholder="जैसे Visor, Splendor, Activa"></div>
-   <div class="field"><label>बाइक कंपनी</label><select id="catalogBrand"><option value="">सभी कंपनियाँ</option><option>Hero</option><option>Honda</option><option>Bajaj</option><option>TVS</option><option>Yamaha</option><option>Suzuki</option><option>Fiber</option><option>Other</option></select></div>
-  </div>
-  <div id="catalogCount" class="muted">कैटलॉग लोड हो रहा है…</div>
-  <div id="catalogProducts" class="catalog-grid"></div>
-  <p class="muted" style="margin-top:16px">दुकान का खरीद रेट, लाभ, खरीद-बिक्री एंट्री और रिपोर्ट ग्राहक खाते में उपलब्ध नहीं हैं। उपलब्धता की पुष्टि दुकान से करें।</p></p>
- </div>
-</section>
-<main class="wrap">
-<div class="stats">
- <div class="stat"><small>कुल अलग-अलग पार्ट्स</small><strong id="sProducts">0</strong></div>
- <div class="stat"><small>कुल उपलब्ध पीस</small><strong id="sQty">0</strong></div>
- <div class="stat"><small>स्टॉक की खरीद कीमत</small><strong id="sValue">₹0</strong></div>
- <div class="stat"><small>कम स्टॉक वाले पार्ट्स</small><strong id="sLow">0</strong></div>
-</div>
-<nav>
-<button class="active" data-tab="stock">स्टॉक</button><button data-tab="add">नया पार्ट</button><button data-tab="purchase">खरीद एंट्री</button><button data-tab="sale">बिक्री एंट्री</button><button data-tab="vehicleReport">गाड़ीवार हिसाब</button><button data-tab="backup">बैकअप</button>
-</nav>
-<section id="stock" class="section active panel">
-<h2>दुकान का स्टॉक</h2>
-<div class="row">
-<div class="field"><label>खोजें</label><input id="search" placeholder="पार्ट / बाइक मॉडल / ब्रांड / रंग"></div>
-<div class="field"><label>कैटेगरी</label><select id="filter"><option value="">सभी</option><option>Hero</option><option>Honda</option><option>Bajaj</option><option>TVS</option><option>Fiber</option><option>Other</option></select></div>
-</div>
-<div class="tablewrap"><table><thead><tr><th>फोटो</th><th>पार्ट का नाम</th><th>बाइक मॉडल</th><th>रंग</th><th>किस्म</th><th>स्टॉक</th><th>खरीद ₹</th><th>बिक्री ₹</th><th>स्टेटस</th><th>एक्शन</th></tr></thead><tbody id="stockRows"></tbody></table></div>
-<p class="muted">बिक्री एंट्री करने पर स्टॉक अपने आप कम होगा। कम स्टॉक की सीमा हर पार्ट में सेट करें।</p>
-</section>
-<section id="add" class="section panel">
-<h2>नया पार्ट जोड़ें / पार्ट अपडेट करें</h2>
-<div class="grid">
-<div>
-<div class="field"><label>पार्ट का नाम *</label><input id="pName" placeholder="जैसे: Side Panel, Visor, Headlight"></div>
-<div class="row"><div class="field"><label>बाइक ब्रांड</label><select id="pBrand"><option>Hero</option><option>Honda</option><option>Bajaj</option><option>TVS</option><option>Fiber</option><option>Other</option></select></div><div class="field"><label>मॉडल</label><input id="pModel" placeholder="जैसे Splendor / HF Deluxe"></div></div>
-<div class="field"><label>रंग / Colour</label><input id="pColor" placeholder="जैसे Black, Red, Blue, Silver"></div>
-<div class="field"><label>पार्ट की फोटो (Camera / Gallery)</label><input id="pPhoto" type="file" accept="image/*" capture="environment"><img id="pPhotoPreview" alt="पार्ट फोटो प्रीव्यू" style="display:none;width:120px;height:100px;object-fit:contain;border:1px solid #dce4ed;border-radius:9px;padding:4px"><small class="muted">JPG, PNG या WebP फोटो चुनें। फोटो Firebase में सेव होगी।</small></div>
-</div><div>
-<div class="row"><div class="field"><label>फाइबर की किस्म</label><select id="pQuality"><option>Desi</option><option>Original</option></select></div><div class="field"><label>शुरुआती स्टॉक (पीस)</label><input id="pQty" type="number" min="0" value="0"></div><div class="field"><label>कम स्टॉक अलर्ट</label><input id="pMin" type="number" min="0" value="2"></div></div>
-<div class="row"><div class="field"><label>खरीद रेट ₹</label><input id="pBuy" type="number" min="0" step=".01"></div><div class="field"><label>बिक्री रेट ₹</label><input id="pSell" type="number" min="0" step=".01"></div></div>
-</div></div>
-<div class="actions"><button class="btn primary" id="saveProduct">पार्ट सेव करें</button><button class="btn gray" id="clearProduct">फॉर्म साफ करें</button></div>
-<p class="muted" id="editHint">नया पार्ट जोड़ने के लिए विवरण भरें।</p>
-</section>
-<section id="purchase" class="section panel">
-<h2>खरीद / नया माल आने की एंट्री</h2>
-<div class="grid"><div class="field"><label>पार्ट चुनें</label><select id="buyProduct"></select></div><div>
-<div class="row"><div class="field"><label>आए हुए पीस</label><input id="buyQty" type="number" min="1" value="1"></div><div class="field"><label>प्रति पीस खरीद रेट ₹</label><input id="buyRate" type="number" min="0" step=".01"></div></div>
-<div class="field"><label>सप्लायर / बिल नंबर (वैकल्पिक)</label><input id="supplier" placeholder="सप्लायर का नाम या बिल नंबर"></div>
-</div></div>
-<button class="btn primary" id="recordPurchase">खरीद सेव करें</button>
-</section>
-<section id="sale" class="section panel">
-<h2>बिक्री एंट्री</h2>
-<div class="grid"><div class="field"><label>पार्ट चुनें</label><select id="saleProduct"></select></div><div>
-<div class="row"><div class="field"><label>बिके हुए पीस</label><input id="saleQty" type="number" min="1" value="1"></div><div class="field"><label>प्रति पीस बिक्री रेट ₹</label><input id="saleRate" type="number" min="0" step=".01"></div></div>
-<div class="field"><label>ग्राहक / नोट (वैकल्पिक)</label><input id="customer" placeholder="ग्राहक का नाम या नोट"></div>
-</div></div>
-<button class="btn green" id="recordSale">बिक्री सेव करें</button>
-</section>
-<section id="vehicleReport" class="section panel">
-<h2>गाड़ीवार Desi और Original Fiber का हिसाब</h2>
-<p class="muted">एक ही बाइक मॉडल के सभी पार्ट जोड़कर Desi, Original और कुल पीस अलग-अलग दिखेंगे।</p>
-<div class="field"><label>गाड़ी खोजें</label><input id="vehicleSearch" placeholder="जैसे Splendor Plus, HF Deluxe, Shine"></div>
-<div class="tablewrap"><table><thead><tr><th>बाइक ब्रांड / मॉडल</th><th>Desi पीस</th><th>Original पीस</th><th>कुल पीस</th><th>अलग पार्ट</th></tr></thead><tbody id="vehicleRows"></tbody></table></div>
-<h2 style="margin-top:20px">चुनी हुई गाड़ी के पार्ट्स</h2>
-<div class="field"><label>गाड़ी चुनें</label><select id="vehicleDetail"></select></div>
-<div class="tablewrap"><table><thead><tr><th>पार्ट</th><th>Desi</th><th>Original</th><th>कुल</th></tr></thead><tbody id="vehicleDetailRows"></tbody></table></div>
-</section>
-<section id="backup" class="section panel">
-<h2>बैकअप और हिसाब</h2>
-<p class="muted">बिना लॉगिन डेटा इसी ब्राउज़र में रहता है। Firebase में लॉगिन करने पर डेटा Cloud में सिंक होता है और दूसरे लॉगिन मोबाइल पर भी दिखता है। समय-समय पर JSON बैकअप भी डाउनलोड करें।</p>
-<div class="actions"><button class="btn primary" id="exportJson">पूरा बैकअप डाउनलोड (JSON)</button><button class="btn" id="exportCsv">स्टॉक Excel/CSV डाउनलोड</button><label class="btn gray" style="cursor:pointer">बैकअप वापस लाएं<input id="importFile" type="file" accept=".json,application/json" hidden></label></div>
-<h2 style="margin-top:22px">हाल की खरीद और बिक्री</h2><div class="tablewrap"><table><thead><tr><th>दिनांक</th><th>प्रकार</th><th>पार्ट</th><th>पीस</th><th>रेट ₹</th><th>कुल ₹</th><th>नोट</th></tr></thead><tbody id="historyRows"></tbody></table></div>
-</section>
-<footer>Verma Ji Stock Manager · पहले दिन से स्टॉक का सही हिसाब रखें</footer>
-</main>
+<section class="wrap" id="authWrap"><div class="panel" id="cloudPanel"><h2>Firebase Cloud Sync · Admin Login</h2><p class="muted" id="cloudStatus">Firebase से कनेक्शन शुरू हो रहा है…</p><div class="row"><div class="field"><label>ईमेल</label><input id="cloudEmail" type="email" autocomplete="username" placeholder="अपना पूरा ईमेल लिखें"></div><div class="field"><label>पासवर्ड</label><input id="cloudPassword" type="password" autocomplete="current-password" placeholder="पासवर्ड"></div></div><div class="actions"><button type="button" class="btn primary" id="cloudLogin">लॉगिन</button><button type="button" class="btn" id="cloudRegister">नया अकाउंट बनाएं</button><button type="button" class="btn gray" id="cloudLogout" style="display:none">लॉगआउट</button></div><p class="muted">दुकान के Admin खाते से लॉगिन करें। ग्राहक का OTP लॉगिन अलग है।</p></div></section>
+<section class="wrap" id="customerLoginWrap"><div class="panel" id="customerPanel"><h2>Customer Login · ग्राहक लॉगिन</h2><p class="muted" id="customerStatus">मोबाइल नंबर से लॉगिन करें।</p><div class="field"><label>मोबाइल नंबर (+91 सहित)</label><input id="customerPhone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+919876543210"></div><div id="recaptcha-container"></div><div class="actions"><button type="button" class="btn primary" id="sendCustomerOtp">OTP भेजें</button></div><div id="customerOtpArea" style="display:none;margin-top:12px"><div class="field"><label>6 अंकों का OTP</label><input id="customerOtp" type="text" inputmode="numeric" maxlength="6" autocomplete="one-time-code" placeholder="OTP दर्ज करें"></div><button type="button" class="btn green" id="verifyCustomerOtp">OTP Verify करें</button></div><button type="button" class="btn gray" id="customerLogout" style="display:none;margin-top:10px">Customer Logout</button><p class="muted">Firebase में जो टेस्ट नंबर और OTP सेव है, टेस्ट के समय वही डालें।</p></div></section>
+<section class="wrap" id="customerStore"><div class="panel"><h2>Verma Ji Auto Spares · ग्राहक स्टोर</h2><p id="storeWelcome" class="muted">आप लॉगिन हैं।</p><h2>पार्ट्स कैटलॉग</h2><p class="muted">यहाँ बिक्री कीमत और उपलब्ध स्टॉक दिखेगा।</p><div class="catalog-tools"><div class="field"><label>पार्ट / बाइक मॉडल खोजें</label><input id="catalogSearch" placeholder="जैसे Visor, Splendor, Activa"></div><div class="field"><label>बाइक कंपनी</label><select id="catalogBrand"><option value="">सभी कंपनियाँ</option><option>Hero</option><option>Honda</option><option>Bajaj</option><option>TVS</option><option>Yamaha</option><option>Suzuki</option><option>Fiber</option><option>Other</option></select></div></div><p class="muted" id="catalogCount">कैटलॉग लोड हो रहा है…</p><div id="catalogProducts" class="catalog-grid"></div><button type="button" class="btn gray" id="customerStoreLogout">लॉगआउट</button></div></section>
+<main class="wrap" id="adminArea"><div class="stats"><div class="stat"><small>कुल अलग-अलग पार्ट्स</small><strong id="sProducts">0</strong></div><div class="stat"><small>कुल उपलब्ध पीस</small><strong id="sQty">0</strong></div><div class="stat"><small>स्टॉक की खरीद कीमत</small><strong id="sValue">₹0</strong></div><div class="stat"><small>कम स्टॉक वाले पार्ट्स</small><strong id="sLow">0</strong></div></div>
+<nav><button type="button" class="active" data-tab="stock">स्टॉक</button><button type="button" data-tab="add">नया पार्ट</button><button type="button" data-tab="purchase">खरीद एंट्री</button><button type="button" data-tab="sale">बिक्री एंट्री</button><button type="button" data-tab="vehicleReport">गाड़ीवार हिसाब</button><button type="button" data-tab="backup">बैकअप</button></nav>
+<section id="stock" class="section active panel"><h2>दुकान का स्टॉक</h2><div class="row"><div class="field"><label>खोजें</label><input id="search" placeholder="पार्ट / बाइक मॉडल / ब्रांड / रंग"></div><div class="field"><label>कैटेगरी</label><select id="filter"><option value="">सभी</option><option>Hero</option><option>Honda</option><option>Bajaj</option><option>TVS</option><option>Yamaha</option><option>Suzuki</option><option>Fiber</option><option>Other</option></select></div></div><div class="tablewrap"><table><thead><tr><th>फोटो</th><th>पार्ट का नाम</th><th>बाइक मॉडल</th><th>रंग</th><th>किस्म</th><th>स्टॉक</th><th>खरीद ₹</th><th>बिक्री ₹</th><th>स्टेटस</th><th>एक्शन</th></tr></thead><tbody id="stockRows"></tbody></table></div><p class="muted">बिक्री एंट्री करने पर स्टॉक अपने आप कम होगा।</p></section>
+<section id="add" class="section panel"><h2>नया पार्ट जोड़ें / अपडेट करें</h2><div class="grid"><div><div class="field"><label>पार्ट का नाम *</label><input id="pName" placeholder="Side Panel, Visor, Headlight"></div><div class="row"><div class="field"><label>बाइक ब्रांड</label><select id="pBrand"><option>Hero</option><option>Honda</option><option>Bajaj</option><option>TVS</option><option>Yamaha</option><option>Suzuki</option><option>Fiber</option><option>Other</option></select></div><div class="field"><label>मॉडल</label><input id="pModel" placeholder="Splendor / HF Deluxe"></div></div><div class="field"><label>रंग / Colour</label><input id="pColor" placeholder="Black, Red, Blue"></div><div class="field"><label>पार्ट की फोटो</label><input id="pPhoto" type="file" accept="image/*" capture="environment"><img id="pPhotoPreview" alt="पार्ट फोटो" style="display:none;width:120px;height:100px;object-fit:contain"></div></div><div><div class="row"><div class="field"><label>फाइबर की किस्म</label><select id="pQuality"><option>Desi</option><option>Original</option></select></div><div class="field"><label>शुरुआती स्टॉक</label><input id="pQty" type="number" min="0" value="0"></div></div><div class="field"><label>कम स्टॉक अलर्ट</label><input id="pMin" type="number" min="0" value="2"></div><div class="row"><div class="field"><label>खरीद रेट ₹</label><input id="pBuy" type="number" min="0" step=".01"></div><div class="field"><label>बिक्री रेट ₹</label><input id="pSell" type="number" min="0" step=".01"></div></div></div></div><div class="actions"><button type="button" class="btn primary" id="saveProduct">पार्ट सेव करें</button><button type="button" class="btn gray" id="clearProduct">फॉर्म साफ करें</button></div><p class="muted" id="editHint">नया पार्ट जोड़ने के लिए विवरण भरें।</p></section>
+<section id="purchase" class="section panel"><h2>खरीद / नया माल आने की एंट्री</h2><div class="field"><label>पार्ट चुनें</label><select id="buyProduct"></select></div><div class="row"><div class="field"><label>आए हुए पीस</label><input id="buyQty" type="number" min="1" value="1"></div><div class="field"><label>प्रति पीस खरीद रेट ₹</label><input id="buyRate" type="number" min="0" step=".01"></div></div><div class="field"><label>सप्लायर / बिल नंबर</label><input id="supplier"></div><button type="button" class="btn primary" id="recordPurchase">खरीद सेव करें</button></section>
+<section id="sale" class="section panel"><h2>बिक्री एंट्री</h2><div class="field"><label>पार्ट चुनें</label><select id="saleProduct"></select></div><div class="row"><div class="field"><label>बिके हुए पीस</label><input id="saleQty" type="number" min="1" value="1"></div><div class="field"><label>प्रति पीस बिक्री रेट ₹</label><input id="saleRate" type="number" min="0" step=".01"></div></div><div class="field"><label>ग्राहक / नोट</label><input id="customer"></div><button type="button" class="btn green" id="recordSale">बिक्री सेव करें</button></section>
+<section id="vehicleReport" class="section panel"><h2>गाड़ीवार Desi और Original Fiber का हिसाब</h2><div class="field"><label>गाड़ी खोजें</label><input id="vehicleSearch" placeholder="Splendor Plus, HF Deluxe, Shine"></div><div class="tablewrap"><table><thead><tr><th>ब्रांड / मॉडल</th><th>Desi</th><th>Original</th><th>कुल पीस</th><th>अलग पार्ट</th></tr></thead><tbody id="vehicleRows"></tbody></table></div><h2 style="margin-top:18px">चुनी हुई गाड़ी के पार्ट्स</h2><select id="vehicleDetail"></select><div class="tablewrap"><table><thead><tr><th>पार्ट</th><th>Desi</th><th>Original</th><th>कुल</th></tr></thead><tbody id="vehicleDetailRows"></tbody></table></div></section>
+<section id="backup" class="section panel"><h2>बैकअप और हिसाब</h2><div class="actions"><button type="button" class="btn primary" id="exportJson">JSON बैकअप डाउनलोड</button><button type="button" class="btn" id="exportCsv">Excel / CSV डाउनलोड</button><label class="btn gray">बैकअप वापस लाएं<input id="importFile" type="file" accept=".json,application/json" hidden></label></div><h2 style="margin-top:20px">हाल की खरीद और बिक्री</h2><div class="tablewrap"><table><thead><tr><th>दिनांक</th><th>प्रकार</th><th>पार्ट</th><th>पीस</th><th>रेट</th><th>कुल</th><th>नोट</th></tr></thead><tbody id="historyRows"></tbody></table></div></section><footer>Verma Ji Auto Spares and Fiber · Stock Manager</footer></main>
 <script>
-const KEY='vermaJiStockManager_v1';
-let db=JSON.parse(localStorage.getItem(KEY)||'{"products":[],"moves":[]}');
-let editing=null;
-const $=id=>document.getElementById(id), money=n=>'₹'+Number(n||0).toLocaleString('en-IN',{maximumFractionDigits:2});
-const save=()=>{localStorage.setItem(KEY,JSON.stringify(db));render();window.dispatchEvent(new Event('stock-data-changed'))};
-window.getStockDB=()=>db;
-window.setStockDB=(next)=>{db=next;localStorage.setItem(KEY,JSON.stringify(db));render()};
+'use strict';
+const KEY='vermaJiStockManager_v1';let db;try{db=JSON.parse(localStorage.getItem(KEY)||'{"products":[],"moves":[]}')}catch(e){db={products:[],moves:[]}}if(!Array.isArray(db.products))db.products=[];if(!Array.isArray(db.moves))db.moves=[];
+let editing=null;const $=id=>document.getElementById(id);const money=n=>'₹'+Number(n||0).toLocaleString('en-IN',{maximumFractionDigits:2});
 function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-let publicCatalogProducts=[];
-function renderCustomerCatalog(){
- const host=$('catalogProducts'); if(!host)return;
- const q=($('catalogSearch')?.value||'').trim().toLowerCase(), brand=$('catalogBrand')?.value||'';
- const items=publicCatalogProducts.filter(p=>(!brand||p.brand===brand)&&[p.name,p.brand,p.model,p.color,p.quality].join(' ').toLowerCase().includes(q));
- $('catalogCount').textContent=`${items.length} पार्ट मिले`;
- host.innerHTML=items.map(p=>`<article class="product-card"><div class="product-photo">${p.photoURL?`<img src="${esc(p.photoURL)}" alt="${esc(p.name)}" loading="lazy">`:'फोटो उपलब्ध नहीं'}</div><div class="product-info"><h3>${esc(p.name)}</h3><div class="product-meta">${esc(p.brand||'')} ${esc(p.model||'')}<br>${p.color?'रंग: '+esc(p.color)+' · ':''}${esc(p.quality||'')}</div><div class="product-price">${money(p.sell)}</div><span class="pill ${Number(p.qty)>0?'':'danger'}">${Number(p.qty)>0?'उपलब्ध':'फिलहाल उपलब्ध नहीं'}</span></div></article>`).join('')||'<div class="empty" style="grid-column:1/-1">अभी कैटलॉग में पार्ट उपलब्ध नहीं हैं। दुकान जल्द ही सूची अपडेट करेगी।</div>';
-}
-$('catalogSearch')?.addEventListener('input',renderCustomerCatalog); $('catalogBrand')?.addEventListener('change',renderCustomerCatalog);
-function render(){
- const ps=db.products; $('sProducts').textContent=ps.length;
- $('sQty').textContent=ps.reduce((a,p)=>a+Number(p.qty),0);
- $('sValue').textContent=money(ps.reduce((a,p)=>a+Number(p.qty)*Number(p.buy),0));
- $('sLow').textContent=ps.filter(p=>Number(p.qty)<=Number(p.min)).length;
- const q=$('search').value.toLowerCase(),f=$('filter').value;
- $('stockRows').innerHTML=ps.filter(p=>(!f||p.brand===f)&&[p.name,p.brand,p.model,p.color].join(' ').toLowerCase().includes(q)).map(p=>`<tr><td>${p.photoURL?`<img src="${esc(p.photoURL)}" alt="${esc(p.name)}" style="width:54px;height:48px;object-fit:contain;border-radius:6px">`:'—'}</td><td><b>${esc(p.name)}</b></td><td>${esc(p.brand)} ${esc(p.model)}</td><td>${esc(p.color||'—')}</td><td><span class="pill">${esc(p.quality||"Desi")}</span></td><td><b>${p.qty}</b></td><td>${money(p.buy)}</td><td>${money(p.sell)}</td><td><span class="pill ${p.qty<=p.min?'danger':''}">${p.qty<=p.min?'कम स्टॉक':'उपलब्ध'}</span></td><td><button class="btn gray" onclick="editProduct('${p.id}')">बदलें</button> <button class="btn red" onclick="deleteProduct('${p.id}')">हटाएं</button></td></tr>`).join('')||'<tr><td colspan="10" class="empty">अभी कोई पार्ट नहीं है। “नया पार्ट” से जोड़ें।</td></tr>';
- for(const id of ['buyProduct','saleProduct']){const old=$(id).value;$(id).innerHTML=ps.map(p=>`<option value="${p.id}">${esc(p.name)} · ${esc(p.brand)} ${esc(p.model)} (स्टॉक ${p.qty})</option>`).join('')||'<option value="">पहले पार्ट जोड़ें</option>';if(ps.some(p=>p.id===old))$(id).value=old;}
- 
- const groups={}; ps.forEach(p=>{const key=[p.brand||'Other',p.model||'मॉडल नहीं दिया'].join(' · ');if(!groups[key])groups[key]={desi:0,original:0,parts:0};groups[key][(p.quality||'Desi')==='Original'?'original':'desi']+=Number(p.qty);groups[key].parts++;});
- const vq=($('vehicleSearch')?.value||'').toLowerCase();
- if($('vehicleRows')) $('vehicleRows').innerHTML=Object.entries(groups).filter(([k])=>k.toLowerCase().includes(vq)).map(([k,g])=>`<tr><td><b>${esc(k)}</b></td><td>${g.desi}</td><td>${g.original}</td><td><b>${g.desi+g.original}</b></td><td>${g.parts}</td></tr>`).join('')||'<tr><td colspan="5" class="empty">इस खोज में कोई स्टॉक नहीं मिला।</td></tr>';
- if($('vehicleDetail')){const old=$('vehicleDetail').value;const keys=Object.keys(groups);$('vehicleDetail').innerHTML=keys.map(k=>`<option value="${esc(k)}">${esc(k)}</option>`).join('')||'<option value="">पहले पार्ट जोड़ें</option>';if(keys.includes(old))$('vehicleDetail').value=old;const selected=$('vehicleDetail').value;const subset=ps.filter(p=>[p.brand||'Other',p.model||'मॉडल नहीं दिया'].join(' · ')===selected);const names=[...new Set(subset.map(p=>p.name))];$('vehicleDetailRows').innerHTML=names.map(n=>{const a=subset.filter(p=>p.name===n);const d=a.filter(p=>(p.quality||'Desi')!=='Original').reduce((s,p)=>s+Number(p.qty),0);const o=a.filter(p=>p.quality==='Original').reduce((s,p)=>s+Number(p.qty),0);return `<tr><td>${esc(n)}</td><td>${d}</td><td>${o}</td><td><b>${d+o}</b></td></tr>`}).join('')||'<tr><td colspan="4" class="empty">इस गाड़ी का स्टॉक नहीं है।</td></tr>';}
-
- renderCustomerCatalog();
- $('historyRows').innerHTML=db.moves.slice().reverse().slice(0,100).map(m=>`<tr><td>${esc(m.date)}</td><td><span class="pill ${m.type==='बिक्री'?'warn':''}">${m.type}</span></td><td>${esc(m.name)}</td><td>${m.qty}</td><td>${money(m.rate)}</td><td>${money(m.qty*m.rate)}</td><td>${esc(m.note)}</td></tr>`).join('')||'<tr><td colspan="7" class="empty">अभी कोई एंट्री नहीं।</td></tr>';
-}
-function clearForm(){editing=null;['pName','pModel','pColor','pBuy','pSell'].forEach(x=>$(x).value='');$('pPhoto').value='';$('pPhotoPreview').style.display='none';$('pPhotoPreview').src='';$('pQty').value=0;$('pMin').value=2;$('pBrand').value='Hero';$('pQuality').value='Desi';$('editHint').textContent='नया पार्ट जोड़ने के लिए विवरण भरें।';$('saveProduct').textContent='पार्ट सेव करें'}
-function editProduct(id){let p=db.products.find(x=>x.id===id);if(!p)return;editing=id;$('pName').value=p.name;$('pBrand').value=p.brand;$('pModel').value=p.model;$('pColor').value=p.color||'';$('pQuality').value=p.quality||'Desi';$('pQty').value=p.qty;$('pMin').value=p.min;$('pBuy').value=p.buy;$('pSell').value=p.sell;$('pPhoto').value='';$('pPhotoPreview').style.display=p.photoURL?'block':'none';$('pPhotoPreview').src=p.photoURL||'';$('editHint').textContent='स्टॉक मात्रा बदलने के बजाय खरीद/बिक्री एंट्री का उपयोग करें।';$('saveProduct').textContent='बदलाव सेव करें';show('add')}
-function deleteProduct(id){if(!confirm('इस पार्ट को हटाना चाहते हैं? पुरानी एंट्री हिस्ट्री में रहेगी।'))return;db.products=db.products.filter(p=>p.id!==id);save()}
-$('pPhoto').onchange=()=>{const f=$('pPhoto').files[0];if(!f)return;if(!f.type.startsWith('image/')){alert('कृपया फोटो फाइल चुनें।');$('pPhoto').value='';return}if(f.size>5*1024*1024){alert('फोटो 5 MB से छोटी रखें।');$('pPhoto').value='';return}$('pPhotoPreview').src=URL.createObjectURL(f);$('pPhotoPreview').style.display='block'};
-$('saveProduct').onclick=async()=>{let name=$('pName').value.trim();if(!name)return alert('पार्ट का नाम लिखें।');let old=editing?db.products.find(x=>x.id===editing):null;let photoURL=old?.photoURL||'';const photoFile=$('pPhoto').files[0];if(photoFile){if(!window.uploadPartPhoto)return alert('फोटो अपलोड सेवा तैयार नहीं है। Firebase Storage चालू करके पेज रीफ्रेश करें।');$('saveProduct').disabled=true;$('saveProduct').textContent='फोटो अपलोड हो रही है…';try{photoURL=await window.uploadPartPhoto(photoFile,editing||String(Date.now()))}catch(e){alert('फोटो अपलोड नहीं हुई: '+(e.message||e));$('saveProduct').disabled=false;$('saveProduct').textContent=editing?'बदलाव सेव करें':'पार्ट सेव करें';return}}let p={id:editing||String(Date.now()),name,brand:$('pBrand').value,model:$('pModel').value.trim(),color:$('pColor').value.trim(),quality:$('pQuality').value,qty:Math.max(0,+$('pQty').value||0),min:Math.max(0,+$('pMin').value||0),buy:Math.max(0,+$('pBuy').value||0),sell:Math.max(0,+$('pSell').value||0),photoURL};if(editing){p.qty=old.qty;db.products=db.products.map(x=>x.id===editing?p:x)}else db.products.push(p);$('saveProduct').disabled=false;clearForm();save();show('stock')};
-$('clearProduct').onclick=clearForm;
-$('recordPurchase').onclick=()=>{let p=db.products.find(x=>x.id===$('buyProduct').value),qty=+$('buyQty').value,rate=+$('buyRate').value;if(!p||qty<1||rate<0)return alert('पार्ट, पीस और सही रेट भरें।');p.qty+=qty;p.buy=rate;db.moves.push({date:new Date().toLocaleString('en-IN'),type:'खरीद',name:p.name,qty,rate,note:$('supplier').value});$('buyQty').value=1;$('supplier').value='';save();alert('खरीद एंट्री सेव हो गई।')};
-$('recordSale').onclick=()=>{let p=db.products.find(x=>x.id===$('saleProduct').value),qty=+$('saleQty').value,rate=+$('saleRate').value;if(!p||qty<1||rate<0)return alert('पार्ट, पीस और सही रेट भरें।');if(qty>p.qty)return alert('इतना स्टॉक उपलब्ध नहीं है। उपलब्ध स्टॉक: '+p.qty);p.qty-=qty;if(rate>0)p.sell=rate;db.moves.push({date:new Date().toLocaleString('en-IN'),type:'बिक्री',name:p.name,qty,rate,note:$('customer').value});$('saleQty').value=1;$('customer').value='';save();alert('बिक्री सेव हो गई और स्टॉक कम हो गया।')};
-function show(id){document.querySelectorAll('.section').forEach(s=>s.classList.toggle('active',s.id===id));document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.tab===id))}
-document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>show(b.dataset.tab));
-$('search').oninput=render;$('filter').onchange=render;$('vehicleSearch').oninput=render;$('vehicleDetail').onchange=render;
-$('buyProduct').onchange=()=>{let p=db.products.find(x=>x.id===$('buyProduct').value);if(p)$('buyRate').value=p.buy};
-$('saleProduct').onchange=()=>{let p=db.products.find(x=>x.id===$('saleProduct').value);if(p)$('saleRate').value=p.sell};
-function download(name,content,type){let a=document.createElement('a'),u=URL.createObjectURL(new Blob([content],{type}));a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)}
-$('exportJson').onclick=()=>download('VermaJi_Stock_Backup.json',JSON.stringify(db,null,2),'application/json');
-$('exportCsv').onclick=()=>{let rows=[['Part Name','Brand','Model','Colour','Fiber Type','Stock Qty','Purchase Rate','Selling Rate','Stock Value'],...db.products.map(p=>[p.name,p.brand,p.model,p.color||'',p.quality||'Desi',p.qty,p.buy,p.sell,p.qty*p.buy])];let csv='\ufeff'+rows.map(r=>r.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(',')).join('\n');download('VermaJi_Stock_Report.csv',csv,'text/csv;charset=utf-8')};
-$('importFile').onchange=async e=>{let f=e.target.files[0];if(!f)return;try{let d=JSON.parse(await f.text());if(!Array.isArray(d.products)||!Array.isArray(d.moves))throw Error();if(confirm('मौजूदा डेटा की जगह बैकअप लोड करें?')){db=d;save();alert('बैकअप वापस आ गया।')}}catch(_){alert('यह सही बैकअप फाइल नहीं है।')}e.target.value=''};
-if('serviceWorker' in navigator && location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
-render();
+let publicCatalogProducts=[];function renderCustomerCatalog(){const host=$('catalogProducts');if(!host)return;const q=($('catalogSearch').value||'').trim().toLowerCase(),brand=$('catalogBrand').value;const items=publicCatalogProducts.filter(p=>(!brand||p.brand===brand)&&[p.name,p.brand,p.model,p.color,p.quality].join(' ').toLowerCase().includes(q));$('catalogCount').textContent=items.length+' पार्ट मिले';host.innerHTML=items.map(p=>`<article class="product-card"><div class="product-photo">${p.photoURL?`<img src="${esc(p.photoURL)}" alt="${esc(p.name)}">`:'फोटो उपलब्ध नहीं'}</div><div class="product-info"><h3>${esc(p.name)}</h3><div class="product-meta">${esc(p.brand)} ${esc(p.model)}<br>${p.color?'रंग: '+esc(p.color)+' · ':''}${esc(p.quality)}</div><div class="product-price">${money(p.sell)}</div><span class="pill ${Number(p.qty)>0?'':'danger'}">${Number(p.qty)>0?'उपलब्ध':'स्टॉक उपलब्ध नहीं'}</span></div></article>`).join('')||'<p class="empty">अभी कैटलॉग में पार्ट उपलब्ध नहीं हैं।</p>'}
+function render(){const ps=db.products;$('sProducts').textContent=ps.length;$('sQty').textContent=ps.reduce((a,p)=>a+Number(p.qty||0),0);$('sValue').textContent=money(ps.reduce((a,p)=>a+Number(p.qty||0)*Number(p.buy||0),0));$('sLow').textContent=ps.filter(p=>Number(p.qty||0)<=Number(p.min||0)).length;const q=$('search').value.toLowerCase(),f=$('filter').value;$('stockRows').innerHTML=ps.filter(p=>(!f||p.brand===f)&&[p.name,p.brand,p.model,p.color].join(' ').toLowerCase().includes(q)).map(p=>`<tr><td>${p.photoURL?`<img src="${esc(p.photoURL)}" style="width:48px;height:45px;object-fit:contain">`:'—'}</td><td><b>${esc(p.name)}</b></td><td>${esc(p.brand)} ${esc(p.model)}</td><td>${esc(p.color||'—')}</td><td>${esc(p.quality||'Desi')}</td><td>${Number(p.qty||0)}</td><td>${money(p.buy)}</td><td>${money(p.sell)}</td><td><span class="pill ${Number(p.qty)<=Number(p.min)?'danger':''}">${Number(p.qty)<=Number(p.min)?'कम स्टॉक':'उपलब्ध'}</span></td><td><button type="button" class="btn gray" onclick="editProduct('${esc(p.id)}')">बदलें</button> <button type="button" class="btn red" onclick="deleteProduct('${esc(p.id)}')">हटाएं</button></td></tr>`).join('')||'<tr><td colspan="10" class="empty">अभी कोई पार्ट नहीं है।</td></tr>';for(const id of ['buyProduct','saleProduct']){const old=$(id).value;$(id).innerHTML=ps.map(p=>`<option value="${esc(p.id)}">${esc(p.name)} · ${esc(p.brand)} ${esc(p.model)} (स्टॉक ${p.qty})</option>`).join('')||'<option value="">पहले पार्ट जोड़ें</option>';if(ps.some(p=>p.id===old))$(id).value=old}const groups={};ps.forEach(p=>{const k=[p.brand||'Other',p.model||'मॉडल नहीं दिया'].join(' · ');if(!groups[k])groups[k]={desi:0,original:0,parts:0};groups[k][p.quality==='Original'?'original':'desi']+=Number(p.qty||0);groups[k].parts++});const vq=$('vehicleSearch').value.toLowerCase();$('vehicleRows').innerHTML=Object.entries(groups).filter(([k])=>k.toLowerCase().includes(vq)).map(([k,g])=>`<tr><td>${esc(k)}</td><td>${g.desi}</td><td>${g.original}</td><td>${g.desi+g.original}</td><td>${g.parts}</td></tr>`).join('')||'<tr><td colspan="5" class="empty">स्टॉक नहीं मिला।</td></tr>';const old=$('vehicleDetail').value,keys=Object.keys(groups);$('vehicleDetail').innerHTML=keys.map(k=>`<option>${esc(k)}</option>`).join('');if(keys.includes(old))$('vehicleDetail').value=old;const selected=$('vehicleDetail').value,subset=ps.filter(p=>[p.brand||'Other',p.model||'मॉडल नहीं दिया'].join(' · ')===selected),names=[...new Set(subset.map(p=>p.name))];$('vehicleDetailRows').innerHTML=names.map(n=>{const a=subset.filter(p=>p.name===n),d=a.filter(p=>p.quality!=='Original').reduce((s,p)=>s+Number(p.qty||0),0),o=a.filter(p=>p.quality==='Original').reduce((s,p)=>s+Number(p.qty||0),0);return `<tr><td>${esc(n)}</td><td>${d}</td><td>${o}</td><td>${d+o}</td></tr>`}).join('')||'<tr><td colspan="4" class="empty">कोई पार्ट नहीं।</td></tr>';$('historyRows').innerHTML=db.moves.slice().reverse().slice(0,100).map(m=>`<tr><td>${esc(m.date)}</td><td>${esc(m.type)}</td><td>${esc(m.name)}</td><td>${m.qty}</td><td>${money(m.rate)}</td><td>${money(m.qty*m.rate)}</td><td>${esc(m.note)}</td></tr>`).join('')||'<tr><td colspan="7" class="empty">अभी कोई एंट्री नहीं।</td></tr>';renderCustomerCatalog()}
+function save(){localStorage.setItem(KEY,JSON.stringify(db));render();window.dispatchEvent(new Event('stock-data-changed'))}window.getStockDB=()=>db;window.setStockDB=x=>{db=x;localStorage.setItem(KEY,JSON.stringify(db));render()};
+function show(id){document.querySelectorAll('.section').forEach(s=>s.classList.toggle('active',s.id===id));document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.tab===id))}document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>show(b.dataset.tab)));$('search').addEventListener('input',render);$('filter').addEventListener('change',render);$('vehicleSearch').addEventListener('input',render);$('vehicleDetail').addEventListener('change',render);$('catalogSearch').addEventListener('input',renderCustomerCatalog);$('catalogBrand').addEventListener('change',renderCustomerCatalog);
+function clearForm(){editing=null;['pName','pModel','pColor','pBuy','pSell'].forEach(id=>$(id).value='');$('pPhoto').value='';$('pPhotoPreview').style.display='none';$('pPhotoPreview').src='';$('pQty').value=0;$('pMin').value=2;$('pBrand').value='Hero';$('pQuality').value='Desi';$('editHint').textContent='नया पार्ट जोड़ने के लिए विवरण भरें।';$('saveProduct').textContent='पार्ट सेव करें'}window.editProduct=id=>{const p=db.products.find(x=>x.id===id);if(!p)return;editing=id;$('pName').value=p.name;$('pBrand').value=p.brand;$('pModel').value=p.model;$('pColor').value=p.color||'';$('pQuality').value=p.quality||'Desi';$('pQty').value=p.qty;$('pMin').value=p.min;$('pBuy').value=p.buy;$('pSell').value=p.sell;$('pPhotoPreview').src=p.photoURL||'';$('pPhotoPreview').style.display=p.photoURL?'block':'none';$('editHint').textContent='मौजूदा स्टॉक मात्रा सुरक्षित रहेगी।';$('saveProduct').textContent='बदलाव सेव करें';show('add')};window.deleteProduct=id=>{if(confirm('इस पार्ट को हटाना चाहते हैं?')){db.products=db.products.filter(p=>p.id!==id);save()}};
+$('pPhoto').addEventListener('change',()=>{const f=$('pPhoto').files[0];if(!f)return;if(!f.type.startsWith('image/')||f.size>5*1024*1024){alert('कृपया 5 MB से छोटी फोटो चुनें।');$('pPhoto').value='';return}$('pPhotoPreview').src=URL.createObjectURL(f);$('pPhotoPreview').style.display='block'});
+$('saveProduct').addEventListener('click',async()=>{const name=$('pName').value.trim();if(!name)return alert('पार्ट का नाम लिखें।');const old=editing?db.products.find(p=>p.id===editing):null;let photoURL=old?.photoURL||'';const file=$('pPhoto').files[0];if(file){if(!window.uploadPartPhoto)return alert('फोटो अपलोड के लिए Admin लॉगिन और Firebase Storage जरूरी है।');try{$('saveProduct').disabled=true;photoURL=await window.uploadPartPhoto(file,editing||String(Date.now()))}catch(e){alert('फोटो अपलोड नहीं हुई: '+e.message);return}finally{$('saveProduct').disabled=false}}const p={id:editing||String(Date.now()),name,brand:$('pBrand').value,model:$('pModel').value.trim(),color:$('pColor').value.trim(),quality:$('pQuality').value,qty:old?Number(old.qty):Math.max(0,+$('pQty').value||0),min:Math.max(0,+$('pMin').value||0),buy:Math.max(0,+$('pBuy').value||0),sell:Math.max(0,+$('pSell').value||0),photoURL};if(old)db.products=db.products.map(x=>x.id===editing?p:x);else db.products.push(p);clearForm();save();show('stock')});$('clearProduct').addEventListener('click',clearForm);
+$('recordPurchase').addEventListener('click',()=>{const p=db.products.find(x=>x.id===$('buyProduct').value),qty=+$('buyQty').value,rate=+$('buyRate').value;if(!p||qty<1||rate<0)return alert('पार्ट, पीस और सही रेट भरें।');p.qty=Number(p.qty)+qty;p.buy=rate;db.moves.push({date:new Date().toLocaleString('en-IN'),type:'खरीद',name:p.name,qty,rate,note:$('supplier').value});$('buyQty').value=1;$('supplier').value='';save();alert('खरीद एंट्री सेव हो गई।')});$('buyProduct').addEventListener('change',()=>{const p=db.products.find(x=>x.id===$('buyProduct').value);if(p)$('buyRate').value=p.buy});$('recordSale').addEventListener('click',()=>{const p=db.products.find(x=>x.id===$('saleProduct').value),qty=+$('saleQty').value,rate=+$('saleRate').value;if(!p||qty<1||rate<0)return alert('पार्ट, पीस और सही रेट भरें।');if(qty>p.qty)return alert('इतना स्टॉक उपलब्ध नहीं है। उपलब्ध: '+p.qty);p.qty-=qty;if(rate>0)p.sell=rate;db.moves.push({date:new Date().toLocaleString('en-IN'),type:'बिक्री',name:p.name,qty,rate,note:$('customer').value});$('saleQty').value=1;$('customer').value='';save();alert('बिक्री सेव हो गई और स्टॉक कम हो गया।')});$('saleProduct').addEventListener('change',()=>{const p=db.products.find(x=>x.id===$('saleProduct').value);if(p)$('saleRate').value=p.sell});
+function download(name,content,type){const a=document.createElement('a'),u=URL.createObjectURL(new Blob([content],{type}));a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),1500)}$('exportJson').addEventListener('click',()=>download('VermaJi_Stock_Backup.json',JSON.stringify(db,null,2),'application/json'));$('exportCsv').addEventListener('click',()=>{const rows=[['Part Name','Brand','Model','Colour','Fiber Type','Stock Qty','Purchase Rate','Selling Rate','Stock Value'],...db.products.map(p=>[p.name,p.brand,p.model,p.color,p.quality,p.qty,p.buy,p.sell,p.qty*p.buy])];const csv='\ufeff'+rows.map(r=>r.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(',')).join('\n');download('VermaJi_Stock_Report.csv',csv,'text/csv;charset=utf-8')});$('importFile').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;try{const d=JSON.parse(await f.text());if(!Array.isArray(d.products)||!Array.isArray(d.moves))throw Error();if(confirm('मौजूदा डेटा की जगह बैकअप लोड करें?')){db=d;save();alert('बैकअप वापस आ गया।')}}catch(_){alert('यह सही बैकअप फाइल नहीं है।')}e.target.value=''});render();
 </script>
 <script type="module">
-import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
-import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, onAuthStateChanged, signOut, RecaptchaVerifier, signInWithPhoneNumber } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
-import { getFirestore, doc, getDoc, setDoc, onSnapshot, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
-import { getStorage, ref as storageRef, uploadBytes, getDownloadURL } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-storage.js";
-
-const firebaseConfig = {
-  apiKey: "AIzaSyA__YwXpJcS4NPgvOB6gbUmLAXm-1rYNfw",
-  authDomain: "verma-ji-auto-spares.firebaseapp.com",
-  projectId: "verma-ji-auto-spares",
-  storageBucket: "verma-ji-auto-spares.firebasestorage.app",
-  messagingSenderId: "558813872077",
-  appId: "1:558813872077:web:bc450c1c49e01a2d0b0e84",
-  measurementId: "G-G1M5BK34RY"
-};
-
-const statusEl = document.getElementById("cloudStatus");
-const loginBtn = document.getElementById("cloudLogin");
-const registerBtn = document.getElementById("cloudRegister");
-const logoutBtn = document.getElementById("cloudLogout");
-const emailEl = document.getElementById("cloudEmail");
-const passwordEl = document.getElementById("cloudPassword");
-let auth, dbCloud, storage, stopSnapshot = null, applyingRemote = false, writeTimer = null, currentUser = null;
-let customerRecaptcha = null, customerConfirmation = null;
-const customerStatusEl = document.getElementById("customerStatus");
-const customerPhoneEl = document.getElementById("customerPhone");
-const customerOtpEl = document.getElementById("customerOtp");
-const customerOtpArea = document.getElementById("customerOtpArea");
-const sendCustomerOtpBtn = document.getElementById("sendCustomerOtp");
-const verifyCustomerOtpBtn = document.getElementById("verifyCustomerOtp");
-const customerLogoutBtn = document.getElementById("customerLogout");
-function customerStatus(message) { customerStatusEl.textContent = message; }
-
-function status(message) { statusEl.textContent = message; }
-function showError(error) {
-  const messages = {
-    "auth/invalid-credential": "ईमेल या पासवर्ड सही नहीं है।",
-    "auth/email-already-in-use": "यह ईमेल पहले से रजिस्टर है। लॉगिन करें।",
-    "auth/weak-password": "पासवर्ड कम से कम 6 अक्षरों का रखें।",
-    "auth/invalid-email": "सही ईमेल पता लिखें。",
-    "auth/operation-not-allowed": "Firebase Console में Email/Password Sign-in चालू करें।",
-    "permission-denied": "Firestore Rules में अनुमति नहीं मिली।"
-  };
-  status(messages[error.code] || ("Firebase Error: " + (error.message || error.code)));
-}
-try {
-  const app = initializeApp(firebaseConfig);
-  auth = getAuth(app);
-  dbCloud = getFirestore(app);
-  storage = getStorage(app);
-  window.uploadPartPhoto = async (file, partId) => { if (!currentUser) throw new Error("पहले Admin ईमेल से लॉगिन करें।"); const safeName = String(file.name||"photo").replace(/[^a-zA-Z0-9._-]/g,"_"); const path = `shops/verma-ji-auto-spares/parts/${partId}/${Date.now()}_${safeName}`; const target = storageRef(storage, path); await uploadBytes(target, file, { contentType: file.type }); return await getDownloadURL(target); };
-  status("Firebase तैयार है। अपने ईमेल से लॉगिन करें या नया अकाउंट बनाएं।");
-} catch (e) {
-  status("Firebase शुरू नहीं हो पाया: " + e.message);
-}
-
-loginBtn.onclick = async () => {
-  try {
-    await signInWithEmailAndPassword(auth, emailEl.value.trim(), passwordEl.value);
-  } catch (e) { showError(e); }
-};
-registerBtn.onclick = async () => {
-  try {
-    await createUserWithEmailAndPassword(auth, emailEl.value.trim(), passwordEl.value);
-    status("अकाउंट बन गया। अब इसी ईमेल-पासवर्ड से दूसरे मोबाइल में भी लॉगिन करें।");
-  } catch (e) { showError(e); }
-};
-logoutBtn.onclick = async () => { try { await signOut(auth); } catch (e) { showError(e); } };
-
-sendCustomerOtpBtn.onclick = async () => {
-  const phone = customerPhoneEl.value.trim().replace(/[\s()-]/g, "");
-  if (!/^\+91[6-9]\d{9}$/.test(phone)) {
-    customerStatus("कृपया +91 के साथ सही 10 अंकों का भारतीय मोबाइल नंबर लिखें।");
-    return;
-  }
-  try {
-    sendCustomerOtpBtn.disabled = true;
-    customerStatus("reCAPTCHA और OTP की तैयारी हो रही है…");
-    if (!customerRecaptcha) {
-      customerRecaptcha = new RecaptchaVerifier(auth, "recaptcha-container", { size: "normal" });
-      await customerRecaptcha.render();
-    }
-    customerConfirmation = await signInWithPhoneNumber(auth, phone, customerRecaptcha);
-    customerOtpArea.style.display = "block";
-    customerStatus("OTP भेजने की प्रक्रिया पूरी हुई। SMS न आए तो Firebase टेस्ट नंबर के लिए सेव किया गया कोड डालें।");
-  } catch (e) {
-    customerStatus("OTP Error: " + (e.message || e.code || "कृपया फिर कोशिश करें।"));
-    if (customerRecaptcha) { try { customerRecaptcha.clear(); } catch (_) {} customerRecaptcha = null; }
-  } finally { sendCustomerOtpBtn.disabled = false; }
-};
-verifyCustomerOtpBtn.onclick = async () => {
-  const code = customerOtpEl.value.trim();
-  if (!customerConfirmation || !/^\d{6}$/.test(code)) {
-    customerStatus("6 अंकों का OTP दर्ज करें और पहले OTP भेजें।");
-    return;
-  }
-  try {
-    verifyCustomerOtpBtn.disabled = true;
-    const result = await customerConfirmation.confirm(code);
-    customerStatus("Customer Login सफल: " + (result.user.phoneNumber || "मोबाइल नंबर सत्यापित"));
-    customerLogoutBtn.style.display = "inline-block";
-    customerOtpArea.style.display = "none";
-    sendCustomerOtpBtn.style.display = "none";
-  } catch (e) {
-    customerStatus("OTP सही नहीं है या समय समाप्त हो गया: " + (e.message || e.code));
-  } finally { verifyCustomerOtpBtn.disabled = false; }
-};
-customerLogoutBtn.onclick = async () => {
-  try { await signOut(auth); customerStatus("Customer Logout हो गया।"); customerLogoutBtn.style.display = "none"; sendCustomerOtpBtn.style.display = "inline-block"; customerOtpArea.style.display = "none"; customerConfirmation = null; }
-  catch (e) { customerStatus("Logout Error: " + (e.message || e.code)); }
-};
-
-onAuthStateChanged(auth, async user => {
-  currentUser = user;
-  if (stopSnapshot) { stopSnapshot(); stopSnapshot = null; }
-  if (stopPublicCatalog) { stopPublicCatalog(); stopPublicCatalog = null; }
-  if (user && !user.email) {
-    document.body.classList.add("customer-mode");
-    document.body.classList.remove("admin-mode");
-    loginBtn.style.display = "";
-    registerBtn.style.display = "";
-    logoutBtn.style.display = "none";
-    customerStatus("Customer Login सक्रिय: " + (user.phoneNumber || "मोबाइल नंबर सत्यापित") + " · ग्राहक स्टोर खुला है।");
-    const welcome = document.getElementById("storeWelcome");
-    if (welcome) welcome.textContent = "स्वागत है: " + (user.phoneNumber || "ग्राहक");
-    customerLogoutBtn.style.display = "inline-block";
-    sendCustomerOtpBtn.style.display = "none";
-    const publicRef = doc(dbCloud, "publicCatalog", "verma-ji-auto-spares");
-    stopPublicCatalog = onSnapshot(publicRef, snap => {
-      const data = snap.exists() ? snap.data() : {};
-      publicCatalogProducts = Array.isArray(data.products) ? data.products : [];
-      renderCustomerCatalog();
-    }, e => { $('catalogCount').textContent = "कैटलॉग लोड नहीं हुआ: " + (e.message || e.code); });
-    renderCustomerCatalog();
-    return;
-  }
-  if (!user) {
-    document.body.classList.remove("customer-mode", "admin-mode");
-    loginBtn.style.display = "";
-    registerBtn.style.display = "";
-    logoutBtn.style.display = "none";
-    customerLogoutBtn.style.display = "none";
-    sendCustomerOtpBtn.style.display = "inline-block";
-    status("लॉगिन नहीं है। डेटा इस मोबाइल में लोकल सेव रहेगा; Cloud Sync के लिए लॉगिन करें।");
-    return;
-  }
-  document.body.classList.remove("customer-mode");
-  document.body.classList.add("admin-mode");
-  loginBtn.style.display = "none";
-  registerBtn.style.display = "none";
-  logoutBtn.style.display = "";
-  status("लॉगिन: " + user.email + " · Cloud डेटा लोड हो रहा है…");
-  const ref = doc(dbCloud, "shops", "verma-ji-auto-spares");
-  try {
-    const first = await getDoc(ref);
-    if (!first.exists()) {
-      const local = window.getStockDB();
-      await setDoc(ref, { products: local.products || [], moves: local.moves || [], updatedAt: serverTimestamp(), updatedBy: user.uid });
-    }
-    stopSnapshot = onSnapshot(ref, snap => {
-      if (!snap.exists()) return;
-      const cloudData = snap.data();
-      if (!Array.isArray(cloudData.products) || !Array.isArray(cloudData.moves)) return;
-      applyingRemote = true;
-      window.setStockDB({ products: cloudData.products, moves: cloudData.moves });
-      applyingRemote = false;
-      const publicProducts = (cloudData.products || []).map(p => ({
-        id: String(p.id || ''), name: String(p.name || ''), brand: String(p.brand || ''),
-        model: String(p.model || ''), color: String(p.color || ''), quality: String(p.quality || ''),
-        qty: Math.max(0, Number(p.qty || 0)), sell: Math.max(0, Number(p.sell || 0)), photoURL: String(p.photoURL || '')
-      }));
-      setDoc(doc(dbCloud, "publicCatalog", "verma-ji-auto-spares"), { products: publicProducts, updatedAt: serverTimestamp() })
-        .catch(e => showError(e));
-      status("✓ Firebase Cloud Sync चालू · " + user.email + " · डेटा सभी लॉगिन मोबाइल पर अपडेट होगा।");
-    }, e => { applyingRemote = false; showError(e); });
-  } catch (e) {
-    showError(e);
-  }
-});
-
-window.addEventListener("stock-data-changed", () => {
-  if (!currentUser || applyingRemote) return;
-  clearTimeout(writeTimer);
-  writeTimer = setTimeout(async () => {
-    try {
-      const local = window.getStockDB();
-      await setDoc(doc(dbCloud, "shops", "verma-ji-auto-spares"), {
-        products: local.products || [],
-        moves: local.moves || [],
-        updatedAt: serverTimestamp(),
-        updatedBy: currentUser.uid
-      });
-      const publicProducts = (local.products || []).map(p => ({
-        id: String(p.id || ''), name: String(p.name || ''), brand: String(p.brand || ''),
-        model: String(p.model || ''), color: String(p.color || ''), quality: String(p.quality || ''),
-        qty: Math.max(0, Number(p.qty || 0)), sell: Math.max(0, Number(p.sell || 0)), photoURL: String(p.photoURL || '')
-      }));
-      await setDoc(doc(dbCloud, "publicCatalog", "verma-ji-auto-spares"), {
-        products: publicProducts, updatedAt: serverTimestamp()
-      });
-      status("✓ स्टॉक और ग्राहक कैटलॉग Cloud में सेव हो गए।");
-    } catch (e) { showError(e); }
-  }, 700);
-});
-</script>
-
-</body></html>
+import {initializeApp} from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js';
+import {getAuth,createUserWithEmailAndPassword,signInWithEmailAndPassword,onAuthStateChanged,signOut,RecaptchaVerifier,signInWithPhoneNumber} from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js';
+import {getFirestore,doc,getDoc,setDoc,onSnapshot,serverTimestamp} from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js';
+import {getStorage,ref as storageRef,uploadBytes,getDownloadURL} from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-storage.js';
+const firebaseConfig={apiKey:'AIzaSyA__YwXpJcS4NPgvOB6gbUmLAXm-1rYNfw',authDomain:'verma-ji-auto-spares.firebaseapp.com',projectId:'verma-ji-auto-spares',storageBucket:'verma-ji-auto-spares.firebasestorage.app',messagingSenderId:'558813872077',appId:'1:558813872077:web:bc450c1c49e01a2d0b0e84',measurementId:'G-G1M5BK34RY'};
+const $=id=>document.getElementById(id);let auth=null,cloud=null,storage=null,currentUser=null,stopSnapshot=null,stopPublicCatalog=null,applyingRemote=false,writeTimer=null,recaptcha=null,confirmation=null;
+function status(s){$('cloudStatus').textContent=s}function customerStatus(s){$('customerStatus').textContent=s}function showError(e){const map={'auth/invalid-credential':'ईमेल या पासवर्ड गलत है। पूरा ईमेल और सही पासवर्ड जाँचें।','auth/user-not-found':'यह Admin ईमेल रजिस्टर नहीं है।','auth/wrong-password':'पासवर्ड गलत है।','auth/invalid-email':'ईमेल का फॉर्मेट सही नहीं है।','auth/operation-not-allowed':'Firebase में Email/Password sign-in चालू करें।','permission-denied':'Firestore Rules ने अनुमति नहीं दी।','auth/unauthorized-domain':'Firebase Authentication में GitHub Pages domain जोड़ें।','auth/too-many-requests':'बहुत प्रयास हुए हैं। कुछ देर बाद कोशिश करें।'};status(map[e.code]||('Firebase Error: '+(e.message||e.code||e)))}
+try{const app=initializeApp(firebaseConfig);auth=getAuth(app);cloud=getFirestore(app);storage=getStorage(app);window.uploadPartPhoto=async(file,id)=>{if(!currentUser||!currentUser.email)throw Error('पहले Admin ईमेल से लॉगिन करें।');const safe=String(file.name||'photo').replace(/[^a-zA-Z0-9._-]/g,'_');const path=`shops/verma-ji-auto-spares/parts/${id}/${Date.now()}_${safe}`;const r=storageRef(storage,path);await uploadBytes(r,file,{contentType:file.type});return getDownloadURL(r)};status('Firebase तैयार है। Admin ईमेल और पासवर्ड से लॉगिन करें।')}catch(e){status('Firebase शुरू नहीं हुआ: '+e.message)}
+$('cloudLogin').addEventListener('click',async()=>{if(!auth)return status('Firebase कनेक्शन उपलब्ध नहीं। पेज रीफ्रेश करें।');const email=$('cloudEmail').value.trim(),pass=$('cloudPassword').value;if(!email||!pass)return status('पूरा ईमेल और पासवर्ड भरें।');$('cloudLogin').disabled=true;status('लॉगिन हो रहा है…');try{await signInWithEmailAndPassword(auth,email,pass)}catch(e){showError(e)}finally{$('cloudLogin').disabled=false}});
+$('cloudRegister').addEventListener('click',async()=>{if(!auth)return status('Firebase कनेक्शन उपलब्ध नहीं।');const email=$('cloudEmail').value.trim(),pass=$('cloudPassword').value;if(!email||pass.length<6)return status('पूरा ईमेल और कम से कम 6 अक्षर का पासवर्ड भरें।');$('cloudRegister').disabled=true;try{await createUserWithEmailAndPassword(auth,email,pass);status('Admin अकाउंट बन गया।')}catch(e){showError(e)}finally{$('cloudRegister').disabled=false}});$('cloudLogout').addEventListener('click',async()=>{try{await signOut(auth)}catch(e){showError(e)}});
+$('sendCustomerOtp').addEventListener('click',async()=>{if(!auth)return customerStatus('Firebase कनेक्शन उपलब्ध नहीं।');const phone=$('customerPhone').value.trim().replace(/[\s()-]/g,'');if(!/^\+91[6-9]\d{9}$/.test(phone))return customerStatus('कृपया +91 के साथ सही 10 अंकों का भारतीय मोबाइल नंबर लिखें।');$('sendCustomerOtp').disabled=true;customerStatus('reCAPTCHA लोड हो रहा है…');try{if(!recaptcha){$('recaptcha-container').innerHTML='';recaptcha=new RecaptchaVerifier(auth,'recaptcha-container',{size:'normal'});await recaptcha.render()}confirmation=await signInWithPhoneNumber(auth,phone,recaptcha);$('customerOtpArea').style.display='block';customerStatus('OTP भेज दिया गया है। SMS में आया 6 अंकों का कोड डालें।')}catch(e){customerStatus('OTP नहीं भेजा गया: '+(e.message||e.code));if(recaptcha){try{recaptcha.clear()}catch(_){}recaptcha=null}}finally{$('sendCustomerOtp').disabled=false}});
+$('verifyCustomerOtp').addEventListener('click',async()=>{const code=$('customerOtp').value.trim();if(!confirmation||!/^\d{6}$/.test(code))return customerStatus('पहले OTP भेजें और 6 अंकों का OTP लिखें।');$('verifyCustomerOtp').disabled=true;try{await confirmation.confirm(code);customerStatus('ग्राहक लॉगिन सफल।')}catch(e){customerStatus('OTP गलत है या समय समाप्त हो गया: '+(e.message||e.code))}finally{$('verifyCustomerOtp').disabled=false}});
+async function customerLogout(){try{await signOut(auth);confirmation=null;$('customerOtpArea').style.display='none';$('customerPhone').value='';customerStatus('लॉगआउट हो गया।')}catch(e){customerStatus('Logout Error: '+e.message)}}$('customerLogout').addEventListener('click',customerLogout);$('customerStoreLogout').addEventListener('click',customerLogout);
+onAuthStateChanged(auth,async user=>{currentUser=user;if(stopSnapshot){stopSnapshot();stopSnapshot=null}if(stopPublicCatalog){stopPublicCatalog();stopPublicCatalog=null}if(user&&!user.email){document.body.classList.add('customer-mode');document.body.classList.remove('admin-mode');$('customerLogout').style.display='inline-block';$('sendCustomerOtp').style.display='none';$('storeWelcome').textContent='स्वागत है: '+(user.phoneNumber||'ग्राहक');const pub=doc(cloud,'publicCatalog','verma-ji-auto-spares');stopPublicCatalog=onSnapshot(pub,s=>{const data=s.exists()?s.data():{};publicCatalogProducts=Array.isArray(data.products)?data.products:[];renderCustomerCatalog()},e=>{$('catalogCount').textContent='कैटलॉग लोड नहीं हुआ: '+e.message});return}
+if(!user){document.body.classList.remove('customer-mode','admin-mode');$('cloudLogin').style.display='';$('cloudRegister').style.display='';$('cloudLogout').style.display='none';$('customerLogout').style.display='none';$('sendCustomerOtp').style.display='';status('लॉगिन नहीं है। Admin Cloud Sync के लिए ईमेल से लॉगिन करें।');return}
+document.body.classList.remove('customer-mode');document.body.classList.add('admin-mode');$('cloudLogin').style.display='none';$('cloudRegister').style.display='none';$('cloudLogout').style.display='';status('Admin लॉगिन: '+user.email+' · Cloud डेटा लोड हो रहा है…');const ref=doc(cloud,'shops','verma-ji-auto-spares');try{const first=await getDoc(ref);if(!first.exists()){const local=window.getStockDB();await setDoc(ref,{products:local.products||[],moves:local.moves||[],updatedAt:serverTimestamp(),updatedBy:user.uid})}stopSnapshot=onSnapshot(ref,s=>{if(!s.exists())return;const d=s.data();if(!Array.isArray(d.products)||!Array.isArray(d.moves))return;applyingRemote=true;window.setStockDB({products:d.products,moves:d.moves});applyingRemote=false;const publicProducts=d.products.map(p=>({id:String(p.id||''),name:String(p.name||''),brand:String(p.brand||''),model:String(p.model||''),color:String(p.color||''),quality:String(p.quality||''),qty:Math.max(0,Number(p.qty||0)),sell:Math.max(0,Number(p.sell||0)),photoURL:String(p.photoURL||'')}));setDoc(doc(cloud,'publicCatalog','verma-ji-auto-spares'),{products:publicProducts,updatedAt:serverTimestamp()}).catch(showError);status('✓ Firebase Cloud Sync चालू · '+user.email)},e=>{applyingRemote=false;showError(e)})}catch(e){showError(e)}});
+window.addEventListener('stock-data-changed',()=>{if(!currentUser||!currentUser.email||applyingRemote||!cloud)return;clearTimeout(writeTimer);writeTimer=setTimeout(async()=>{try{const local=window.getStockDB();await setDoc(doc(cloud,'shops','verma-ji-auto-spares'),{products:local.products||[],moves:local.moves||[],updatedAt:serverTimestamp(),updatedBy:currentUser.uid});const publicProducts=local.products.map(p=>({id:String(p.id||''),name:String(p.name||''),brand:String(p.brand||''),model:String(p.model||''),color:String(p.color||''),quality:String(p.quality||''),qty:Math.max(0,Number(p.qty||0)),sell:Math.max(0,Number(p.sell||0)),photoURL:String(p.photoURL||'')}));await setDoc(doc(cloud,'publicCatalog','verma-ji-auto-spares'),{products:publicProducts,updatedAt:serverTimestamp()});status('✓ स्टॉक और ग्राहक कैटलॉग Cloud में सेव हो गए।')}catch(e){showError(e)}},800)});
+</script></body></html>
